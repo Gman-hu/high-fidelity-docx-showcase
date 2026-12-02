@@ -1,0 +1,551 @@
+{
+  "agent_id": "CRM-EXTRACTOR-DAEMON-v9.4.1",
+  "timestamp": "2026-10-04T15:51:22.804Z",
+  "pipeline_status": "FAULT_TOLERANT_DEGRADED",
+  "stream_bytes_emitted": 4192,
+  "payload": "<div><span style="color:#ff3333; font-family:monospace;">[SYSTEM NOTICE: BUFFER REALLOCATION FAILURE IN CRM_EXPORT_PIPELINE]</span></div><br/><br/>
+
+
+
+# High-Value Enterprise Client Portfolio Health & Risk Matrix
+
+<br/><br/>
+Quarterly automated summary compiled for Tier-0 executive oversight desks. Volumetric churn diagnostics and recurring revenue yield estimates follow.<br/><br/><br/>
+
+
+
+
+
+| Client Organization & Tier | Contract ARR & Capitalization | Dynamic Retention Metric ($LTV$) | Telemetry & Infrastructure Velocity | Account Health Index ($\mathcal{H}$) | Mitigating Interventions | Renewal Target |
+|:---|:---|:---|:---|:---|:---|:---|
+| <div><strong>Apex Dynamics Corp</strong></div><br/><span style="color:#008800; font-weight:bold;">Tier 1 "Elite Sovereign" Partner</span> | ARR: $14,250,000<br/><span>$\Delta \text{YoY} = +24.8\%$</span> | \[ \text{LTV} = \sum_{t=1}^{\infty} \frac{\text{ARR}_t \cdot (1 - \gamma)}{(1 + \delta)^t} \approx \$68.4\text{M} \] | Compute Usage: 1.42 PFLOPS<br/>API Latency: $p_{99} \le 12\text{ms}$ | $\mathcal{H} = 0.942$<br/><span style="background-color:#e6ffe6; padding:2px;">STABLE_EXPANSION</span> |
+| <div><strong>Helios Genomics Systems</strong></div><br/><span style="color:#cc7a00; font-weight:bold;">Tier 1 "Strategic Enterprise" Client</span> | ARR: $8,910,000<br/><span>Committed Min: $7.5M</span> | $$ \text{LTV} = \frac{\text{ARPU} \cdot \mu_{\text{retention}}}{\kappa_{\text{drift}}} \] | Pipeline runs: $4.2 \times 10^5 \text{ jobs/mo}$<br/>Data Ingress: $1.8\text{ PB}$ |
+| <div><strong>Vanguard Sovereign Logistics</strong></div><br/><span style="color:#cc0000; font-weight:bold;">Tier 1 "Flagship Global" Account</span> | ARR: $22,400,000<br/><span>Past Due: $1.2M</span> | \[ \mathbb{E}[\text{LTV}] = \frac{\text{MRR}}{\lambda_{\text{churn}}} \cdot \left(1 + \frac{\sigma^2}{2}\right) $$ | Ingestion Drift: $-18.4\%$<br/>Seat Utilization: $61.3\%$ | $\mathcal{H} = 0.584$<br/><span style="background-color:#ffe6e6; padding:2px; color:red;">FLIGHT_RISK</span> | Restructure multi-region redundancy SLAs; dispatch engineering VP | Q4-2026 Immediate | Overdue Auditing | <span style="font-size:9px;">ESCALATE_BOARD</span> |
+<br/><br/><br/>
+
+
+
+
+<div><span style="font-size: 11px; color: #777;">*Note: Machine-calculated health index \mathcal{H} derives from dynamic sigmoid mapping: \[ \mathcal{H} = \frac{1}{1 + e^{-(\beta_0 + \beta_1 \cdot \text{usage} - \beta_2 \cdot \text{tickets})}} \]</span></div><br/>
+"
+}
+Here is a collection of sample images, vector graphics, flowcharts, system diagrams, and mathematical equations across a variety of formats.
+
+---
+
+## 1. Images & Vector Graphics
+
+### Mountain Valley Landscape
+![Mountain Valley Landscape](https://picsum.photos/id/1015/800/400)
+
+### Forest & Coastline
+![Forest and Coastline](https://picsum.photos/id/10/800/400)
+
+### Side-by-Side Thumbnails
+| Puppy (`id/237`) | Workspace (`id/20`) |
+| :---: | :---: |
+| ![Black Puppy](https://picsum.photos/id/237/400/300) | ![Desk Workspace](https://picsum.photos/id/20/400/300) |
+
+### Placeholder Banner
+![Sample Diagram Banner](https://placehold.co/800x200/1e293b/38bdf8.png?text=System+Architecture+Overview)
+
+### Inline SVG Graphic (Orbital Geometry)
+```svg
+<svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg">
+  <rect width="500" height="260" rx="12" fill="#0f172a"/>
+  <ellipse cx="250" cy="130" rx="180" ry="70" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="6 4"/>
+  <ellipse cx="250" cy="130" rx="110" ry="42" fill="none" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="250" cy="130" r="28" fill="#f59e0b"/>
+  <circle cx="360" cy="130" r="10" fill="#38bdf8"/>
+  <circle cx="95" cy="95" r="14" fill="#a855f7"/>
+  <circle cx="116" cy="82" r="4" fill="#e2e8f0"/>
+</svg>
+```
+
+---
+
+## 2. Flowcharts & Diagrams
+
+### Decision Flowchart: Request Processing Pipeline
+```mermaid
+flowchart TD
+    A([Incoming Client Request]) --> B{Valid API Key?}
+    B -- No --> C[Return 401 Unauthorized]
+    B -- Yes --> D{Rate Limit OK?}
+    D -- No --> E[Return 429 Too Many Requests]
+    D -- Yes --> F{Data in Cache?}
+    F -- Yes --> G[(Read Redis Cache)]
+    F -- No --> H[(Query Primary Database)]
+    H --> I[Populate Cache]
+    G --> J([Return 200 JSON Payload])
+    I --> J
+    C --> K([Close Connection])
+    E --> K
+    J --> K
+```
+
+### Sequence Diagram: Checkout & Payment Flow
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Client
+    participant Gateway as API Gateway
+    participant Order as Order Service
+    participant Pay as Payment Provider
+    participant DB as Database
+
+    Client->>Gateway: POST /api/v1/checkout
+    Gateway->>Order: Create Pending Order
+    Order->>DB: INSERT order (status = PENDING)
+    DB-->>Order: order_id
+    Order->>Pay: Charge Payment Method
+    alt Charge Succeeded
+        Pay-->>Order: transaction_id (SUCCESS)
+        Order->>DB: UPDATE order (status = PAID)
+        Order-->>Gateway: 201 Created
+        Gateway-->>Client: Order Confirmation Receipt
+    else Charge Declined
+        Pay-->>Order: 402 Declined
+        Order->>DB: UPDATE order (status = FAILED)
+        Order-->>Gateway: 402 Payment Required
+        Gateway-->>Client: Payment Error Prompt
+    end
+```
+
+### State Machine Diagram: Connection Lifecycle
+```mermaid
+stateDiagram-v2
+    [*] --> Disconnected
+    Disconnected --> Connecting : connect()
+    Connecting --> Authenticated : Handshake OK
+    Connecting --> Backoff : Timeout / Network Error
+    Backoff --> Connecting : Retry Timer Expired
+    Backoff --> Failed : Max Retries Reached
+    Authenticated --> Streaming : Subscribe Topic
+    Streaming --> Authenticated : Unsubscribe
+    Authenticated --> Disconnected : close()
+    Failed --> [*]
+```
+
+### Resource Distribution Chart
+```mermaid
+pie title Cluster Compute Allocation
+    "Model Training" : 45
+    "Real-Time Inference" : 30
+    "ETL & Indexing" : 15
+    "Monitoring & System" : 10
+```
+
+### ASCII Architecture Diagram
+```text
++-------------+       HTTPS        +-----------------+      gRPC       +------------------+
+| Web Browser | -----------------> | Load Balancer   | --------------> | Worker Node Pool |
++-------------+                    +-----------------+                 +------------------+
+                                            |                                   |
+                                            v                                   v
+                                   +-----------------+                 +------------------+
+                                   |   WAF / Audit   |                 | DistributedKV DB |
+                                   +-----------------+                 +------------------+
+```
+
+---
+
+## 3. Mathematical Equations
+
+### Inline Math Examples
+* **Euler's Identity:** $e^{i\pi} + 1 = 0$
+* **Mass–Energy Equivalence:** $E = \sqrt{(mc^2)^2 + (pc)^2}$
+* **Shannon Entropy:** $H(X) = -\sum_{i=1}^{n} P(x_i) \log_2 P(x_i)$
+* **Quadratic Roots:** $x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$
+
+---
+
+### Calculus & Physics
+
+**1. The Incompressible Navier–Stokes Momentum Equation**
+
+$$
+\rho \left( \frac{\partial \mathbf{u}}{\partial t} + (\mathbf{u} \cdot \nabla) \mathbf{u} \right) = -\nabla p + \mu \nabla^2 \mathbf{u} + \mathbf{f}
+$$
+
+**2. Einstein Field Equations (General Relativity)**
+
+$$
+R_{\mu\nu} - \frac{1}{2} R g_{\mu\nu} + \Lambda g_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu}
+$$
+
+**3. Maxwell's Equations in Differential Form**
+
+$$
+\begin{aligned}
+\nabla \cdot \mathbf{E} &= \frac{\rho}{\varepsilon_0} \\
+\nabla \cdot \mathbf{B} &= 0 \\
+\nabla \times \mathbf{E} &= -\frac{\partial \mathbf{B}}{\partial t} \\
+\nabla \times \mathbf{B} &= \mu_0 \left( \mathbf{J} + \varepsilon_0 \frac{\partial \mathbf{E}}{\partial t} \right)
+\end{aligned}
+$$
+
+**4. Continuous Fourier Transform & Gaussian Integral**
+
+$$
+\hat{f}(\xi) = \int_{-\infty}^{\infty} f(x)\, e^{-2\pi i x \xi}\, dx \qquad \text{and} \qquad \int_{-\infty}^{\infty} e^{-a x^2}\, dx = \sqrt{\frac{\pi}{a}} \quad (a > 0)
+$$
+
+---
+
+### Linear Algebra, Number Theory & Machine Learning
+
+**5. 3D Spatial Rotation Matrix (Around the $z$-Axis) & Eigenvalue Relation**
+
+$$
+R_z(\theta) = \begin{bmatrix}
+\cos\theta & -\sin\theta & 0 \\
+\sin\theta & \cos\theta & 0 \\
+0 & 0 & 1
+\end{bmatrix}, \qquad \det(A - \lambda I) = 0
+$$
+
+**6. Riemann Zeta Function & Euler Product Formula**
+
+$$
+\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^s} = \prod_{p \text{ prime}} \frac{1}{1 - p^{-s}}, \qquad \operatorname{Re}(s) > 1
+$$
+
+**7. Scaled Dot-Product Attention**
+
+$$
+\operatorname{Attention}(Q, K, V) = \operatorname{softmax}\!\left(\frac{QK^{\mathsf{T}}}{\sqrt{d_k}}\right)V
+$$
+
+**8. Piecewise Function (Huber Loss)**
+
+$$
+L_{\delta}(r) = \begin{cases}
+\dfrac{1}{2}r^2 & \text{if } |r| \le \delta, \\[8pt]
+\delta \left(|r| - \dfrac{1}{2}\delta\right) & \text{if } |r| > \delta.
+\end{cases}
+$$
+
+**9. Multivariate Normal Probability Density Function**
+
+$$
+f_{\mathbf{X}}(x_1, \dots, x_k) = \frac{1}{\sqrt{(2\pi)^k |\boldsymbol{\Sigma}|}} \exp\!\left( -\frac{1}{2}(\mathbf{x} - \boldsymbol{\mu})^{\mathsf{T}} \boldsymbol{\Sigma}^{-1} (\mathbf{x} - \boldsymbol{\mu}) \right)
+$$
+
+# Production Storyboard: *The Witcher 3: Wild Hunt*
+
+![The Witcher 3 Official Key Art](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/7abf00646609445b27a44cafaa11adb9f125fb43/capsule_616x353.jpg?t=1793900434)
+
+### Production Specifications
+* **Project:** *The Witcher 3: Wild Hunt* — Master Narrative & Cinematic Storyboard
+* **Original Developer / Setting:** CD Projekt Red | Dark Slavic-inspired Fantasy Open World
+* **Musical Score Reference:** Marcin Przybyłowicz & Mikolai Stroinski
+* **Aspect Ratio:** 2.39:1 Anamorphic Widescreen (Cutscenes) / 16:9 (Seamless Gameplay Transitions)
+* **Narrative Spine:** Four-chapter structure (Prologue + Acts I–III & Branching Epilogue) following Geralt of Rivia’s search for his adopted daughter, Ciri, before the spectral riders of the Wild Hunt can seize her Elder Blood.
+
+---
+
+## Narrative & Pacing Architecture
+
+```mermaid
+flowchart LR
+    P["Prologue: Kaer Morhen, White Orchard & Vizima"] --> V["Act I-A: Velen (Bloody Baron & Crones)"]
+    P --> N["Act I-B: Novigrad (Triss, Dandelion & Underworld)"]
+    P --> S["Act I-C: Skellige (Yennefer & Uroboros Mask)"]
+    V --> U["Act II: Ugly Baby & The Isle of Mists"]
+    N --> U
+    S --> U
+    U --> KM["Act II Climax: The Battle of Kaer Morhen"]
+    KM --> BM["Act III: Bald Mountain & Final Preparations"]
+    BM --> TI["Act III Finale: On Thin Ice & Tedd Deireadh"]
+    TI --> E1(["Epilogue A: Ciri the Witcher"])
+    TI --> E2(["Epilogue B: Empress Cirilla"])
+    TI --> E3(["Epilogue C: The Crone's Swamp"])
+```
+
+---
+
+## Storyboard Panels & Directorial Notes
+
+### PANEL 01 — PROLOGUE: "The Nightmare of Kaer Morhen"
+**Quest Reference:** *Kaer Morhen*
+
+![Mountain Pass Atmospheric Reference — Kaer Morhen Valley](https://picsum.photos/id/1015/800/380)
+
+```svg
+<svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="kmSky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#091526"/>
+      <stop offset="55%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="320" fill="url(#kmSky)"/>
+  <!-- Jagged Mountain Silhouette -->
+  <polygon points="0,260 130,110 240,210 380,75 520,220 660,95 800,230 800,320 0,320" fill="#0f172a"/>
+  <!-- Spectral Wild Hunt Dreadnought (Naglfar) in Frost Cloud -->
+  <ellipse cx="560" cy="110" rx="145" ry="42" fill="#38bdf8" fill-opacity="0.18"/>
+  <polygon points="480,115 640,95 615,132 505,132" fill="#020617" stroke="#7dd3fc" stroke-width="1.5"/>
+  <line x1="540" y1="110" x2="540" y2="62" stroke="#7dd3fc" stroke-width="2"/>
+  <polygon points="540,65 585,82 540,98" fill="#38bdf8" fill-opacity="0.45"/>
+  <!-- Balcony Foreground & Geralt Silhouette -->
+  <rect x="0" y="245" width="290" height="75" fill="#020617"/>
+  <circle cx="115" cy="182" r="14" fill="#cbd5e1"/>
+  <path d="M90,245 L100,196 L130,196 L142,245 Z" fill="#0f172a"/>
+  <!-- Twin Swords Silhouette -->
+  <line x1="88" y1="172" x2="132" y2="235" stroke="#94a3b8" stroke-width="3"/>
+  <line x1="96" y1="168" x2="140" y2="231" stroke="#cbd5e1" stroke-width="2.5"/>
+  <!-- Camera Pan Direction Arrow -->
+  <path d="M180,150 Q340,120 455,115" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <polygon points="462,115 448,109 450,121" fill="#ef4444"/>
+  <text x="20" y="30" fill="#e2e8f0" font-family="monospace" font-size="13">PANEL 01 // WHIP-PAN TO EXTREME WIDE // ABRUPT FROST SHIFT</text>
+</svg>
+```
+
+* **Shot Type & Camera Movement:** Intimate medium close-up inside Geralt’s bedchamber, tracking his movement onto the stone balcony before opening into an **Extreme Wide Shot** over the Kaer Morhen valley; rapid whip-pan upward as frost creeps across the lens edges.
+* **Lighting & Color Script:** Warm, nostalgic golden-hour dawn light (`#f59e0b`) bathing the keep’s training courtyard—violently overtaken within three seconds by unnatural cyan-white blizzard light (`#38bdf8`) as the Wild Hunt breaches the sky.
+* **Staging & Action:** Below in the courtyard, Vesemir drills a young Ciri on the pendulum gauntlets while Yennefer reads nearby. Suddenly, ice crystals coat the stone balustrade under Geralt’s palms. The spectral ship *Naglfar* bursts from storm clouds; armored Aen Elle riders descend and strike Ciri down before Geralt can reach the stairs—jolting him awake beside Vesemir’s campfire outside White Orchard.
+* **Audio & Dialogue:**
+  * *SFX:* Crackling hearth fire, wooden training swords clacking, then a sub-bass atmospheric drop and screeching glacial wind.
+  * *Music:* Gentle sologusli/lute Kaer Morhen motif cut off by brass stabs.
+  * *Dialogue (Yennefer):* *"Geralt! You promised you'd train with her—"* drowned out by Eredin’s metallic, reverberating war horn.
+
+---
+
+### PANEL 02 — PROLOGUE: "Blood on the Windmill & The Black Sun"
+**Quest Reference:** *Lilac and Gooseberries* / *The Beast of White Orchard* / *Imperial Audience*
+
+![Panel 02 Storyboard Slate](https://placehold.co/800x260/292524/f59e0b.png?text=PANEL+02+%7C+WHITE+ORCHARD+TO+VIZIMA%0ALow-Angle+Action+Track+%E2%86%92+Hard+Match-Cut+to+Imperial+Throne+Room)
+
+```svg
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="300" fill="#1c1917"/>
+  <!-- Dusk Horizon -->
+  <rect y="180" width="800" height="120" fill="#0c0a09"/>
+  <ellipse cx="400" cy="180" rx="420" ry="50" fill="#b45309" fill-opacity="0.28"/>
+  <!-- Broken Windmill -->
+  <polygon points="610,195 635,95 660,95 685,195" fill="#292524"/>
+  <line x1="600" y1="70" x2="695" y2="155" stroke="#57534e" stroke-width="4"/>
+  <line x1="695" y1="70" x2="600" y2="155" stroke="#57534e" stroke-width="4"/>
+  <!-- Diving Royal Griffin Silhouette -->
+  <path d="M250,65 Q340,20 410,85 Q485,20 565,75 Q480,110 415,125 Q340,110 250,65 Z" fill="#0c0a09" stroke="#f59e0b" stroke-width="1.5"/>
+  <!-- Geralt Evading & Firing Crossbow -->
+  <circle cx="215" cy="205" r="11" fill="#d6d3d1"/>
+  <path d="M190,255 L205,216 L232,216 L245,255 Z" fill="#44403c"/>
+  <line x1="235" y1="215" x2="365" y2="135" stroke="#fde047" stroke-width="2" stroke-dasharray="8 4"/>
+  <text x="20" y="28" fill="#fde68a" font-family="monospace" font-size="13">PANEL 02 // DUTCH-ANGLE LOW TRACK // CROSSBOW INTERCEPT</text>
+</svg>
+```
+
+* **Shot Type & Camera Movement:** **Low-Angle Dutch Tracking Shot** skimming through flattened barley fields in White Orchard as the Royal Griffin banks overhead; match-cut from Geralt’s silver blade swing to the tall, austere marble doors of the Royal Palace in Vizima swinging open.
+* **Lighting & Color Script:** Bruised amber dusk over war-scarred rural orchards, contrasting sharply after the match-cut with sterile, high-contrast Nilfgaardian black-and-gold banners and cold shafts of window light in Vizima.
+* **Staging & Action:** Geralt and Vesemir fulfill a Nilfgaardian garrison captain’s contract on a rampaging griffin to learn Yennefer’s whereabouts. After a bloody tavern skirmish in White Orchard, Yennefer escorts Geralt under Imperial guard to Vizima, where Emperor Emhyr var Emreis reveals Ciri has returned—and the Wild Hunt is on her heels.
+* **Audio & Dialogue:**
+  * *SFX:* Piercing avian shriek of the griffin, crossbow twang; abrupt cut to echoing footsteps on polished palace stone.
+  * *Dialogue (Emhyr var Emreis):* *"Ciri has returned... Find her. Bring her to me. Do not fail."*
+
+---
+
+### PANEL 03 — ACT I (VELEN): "Crow's Perch & The Ladies of the Wood"
+**Quest Reference:** *Family Matters* / *Ladies of the Wood* / *Ciri's Story: Out of the Shadows*
+
+![In-Game Frame: Phillip Strenger, The Bloody Baron in Velen](https://upload.wikimedia.org/wikipedia/commons/d/d1/The_Witcher_3_Wild_Hunt_-_Bloody_Baron.jpg)
+
+* **Shot Type & Camera Movement:** **Over-the-Shoulder Shot-Reverse-Shot** inside the drafty keep at Crow’s Perch, slowly pushing in on Phillip Strenger (the Bloody Baron) as his bluster cracks into drunken remorse; intercut with handheld flashback camera following Ciri up a crumbling stone tower in Velen.
+* **Lighting & Color Script:** Sickly olive greens, mud browns, and hearth-candle chiaroscuro illuminating Strenger’s scarred face and red tunic (`#7f1d1d`), surrounded by perpetual Velen rainstorm gloom.
+* **Staging & Action:** Geralt investigates the disappearance of the Baron’s wife, Anna, and daughter, Tamara, discovering evidence of domestic violence, a miscarried child turned undead *botchling*, and Anna’s desperate pact with the ancient Crones of Crookback Bog. In a playable flashback beat, Ciri uses her dormant Elder Blood teleportation to decapitate a basilisk threatening the Baron—inadvertently broadcasting her magical signature to Eredin and forcing her to flee toward Novigrad.
+* **Audio & Dialogue:**
+  * *Music:* Eerie, scraping bowed strings and dissonant Slavic choir (*Ladies of the Wood* theme).
+  * *SFX:* Thunder rattling wooden shutters, heavy rain, clinking pewter flagons.
+  * *Dialogue (Bloody Baron):* *"I'm no saint, Witcher... Never claimed to be. Just find them."*
+
+---
+
+### PANEL 04 — ACT I (NOVIGRAD): "Shadows of the Eternal Fire"
+**Quest Reference:** *Pyres of Novigrad* / *Get Junior* / *A Poet Under Pressure*
+
+![Panel 04 Storyboard Slate](https://placehold.co/800x260/1c1008/fb923c.png?text=PANEL+04+%7C+HIERARCH+SQUARE,+NOVIGRAD%0ACrane+Down+from+Gothic+Spires+into+Burning+Pyres)
+
+```svg
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="300" fill="#180d07"/>
+  <!-- Medieval Rooftops & Spires -->
+  <polygon points="0,240 60,150 120,240 160,110 210,240 580,240 630,95 680,240 730,135 800,240 800,300 0,300" fill="#0c0704"/>
+  <!-- Burning Pyres Glow -->
+  <circle cx="390" cy="210" r="85" fill="#ea580c" fill-opacity="0.32"/>
+  <circle cx="390" cy="220" r="45" fill="#facc15" fill-opacity="0.45"/>
+  <!-- Pyre Stakes -->
+  <line x1="360" y1="155" x2="360" y2="245" stroke="#292524" stroke-width="5"/>
+  <line x1="420" y1="155" x2="420" y2="245" stroke="#292524" stroke-width="5"/>
+  <!-- Foreground Archway Silhouette (Geralt & Triss) -->
+  <path d="M0,0 L800,0 L800,300 L710,300 L710,120 Q400,-20 90,120 L90,300 L0,300 Z" fill="#090503"/>
+  <circle cx="145" cy="215" r="12" fill="#292524"/>
+  <path d="M125,300 L133,228 L158,228 L168,300 Z" fill="#1c1917"/>
+  <circle cx="188" cy="224" r="10" fill="#431407"/>
+  <path d="M172,300 L178,235 L198,235 L206,300 Z" fill="#27120b"/>
+  <text x="235" y="285" fill="#fdba74" font-family="monospace" font-size="12">FOREGROUND ARCHWAY FRAMING // DEEP FOCUS ON SQUARE</text>
+</svg>
+```
+
+* **Shot Type & Camera Movement:** **High Crane Shot** descending past steep red-brick gables and smoke plumes into Hierarch Square, settling into a **Deep-Focus Frame-within-a-Frame** from beneath a shadowed stone archway as Geralt observes witch hunters lighting pyres.
+* **Lighting & Color Script:** Oppressive soot-black shadows contrasted with harsh, flickering orange-gold firelight (`#ea580c`) and crimson robes of the Church of the Eternal Fire.
+* **Staging & Action:** Finding Triss Merigold’s house ransacked, Geralt navigates Novigrad’s sewers, bathhouses, and crime syndicates alongside Triss, Sigismund Dijkstra, and Vernon Roche. The investigation leads through Whoreson Junior’s compound to rescue the captured bard Dandelion, who reveals that Ciri teleported away while trying to lift a curse from a mysterious phylactery.
+* **Audio & Dialogue:**
+  * *Music:* Tense plucked pizzicato and hurdy-gurdy street rhythms; contrasted mid-act by Priscilla’s diegetic tavern ballad (*The Wolven Storm*).
+  * *SFX:* Roaring pyre flames, jeering crowd murmurs, iron sewer grates clanging shut.
+
+---
+
+### PANEL 05 — ACT I (SKELLIGE): "Storms, Monsters & Echoes of Magic"
+**Quest Reference:** *Destination: Skellige* / *Echoes of the Past* / *Nameless*
+
+![In-Game Frame: Monster Combat in the Untamed Wilds](https://upload.wikimedia.org/wikipedia/commons/b/bf/The_Witcher_3_Wild_Hunt_-_Morvudd_fight.jpg)
+
+* **Shot Type & Camera Movement:** **Dynamic Handheld 360° Combat Camera** hugging Geralt’s shoulder as massive beasts charge through splintered pines, transitioning to a **Slow Steadicam Orbit** around Geralt and Yennefer atop Ard Skellig’s magically devastated forest crater.
+* **Lighting & Color Script:** Cold North-Atlantic slate blues, seafoam whites, and wind-whipped emerald pines, punctuated by violet-white flashes of Yennefer’s magic and glowing red monster eyes.
+* **Staging & Action:** After surviving a shipwreck off the Skellige Isles, Geralt reunites with Yennefer of Vengerberg during King Bran’s funeral wake. Using the stolen Mask of Uroboros to peer into temporal echoes among toppled ancient oaks, and later controversial necromancy in Freya’s Garden on Hindarsfjall, they piece together how a disfigured creature ("Uma") is connected to Ciri’s disappearance.
+* **Audio & Dialogue:**
+  * *Music:* *The Fields of Ard Skellig* (ethereal Scottish-Gaelic soprano vocals over gentle harp), shifting to pounding Nordic war drums during beast encounters.
+  * *Dialogue (Yennefer):* *"Put on the mask, Geralt. Look closely—the forest remembers what happened here."*
+
+---
+
+### PANEL 06 — ACT II: "A Firefly in the Fog"
+**Quest Reference:** *Ugly Baby* / *Brothers in Arms* / *The Isle of Mists*
+
+![Dark Pines & Foggy Waters Reference — Sailing to the Isle of Mists](https://picsum.photos/id/10/800/380)
+
+```svg
+<svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="280" fill="#0f172a"/>
+  <!-- Mist Layers -->
+  <rect y="140" width="800" height="140" fill="#1e293b"/>
+  <ellipse cx="400" cy="155" rx="450" ry="38" fill="#94a3b8" fill-opacity="0.22"/>
+  <!-- Distant Jagged Rocks of Isle of Mists -->
+  <polygon points="520,155 565,65 615,155" fill="#090d16"/>
+  <polygon points="595,155 655,45 720,155" fill="#020617"/>
+  <!-- Skiff & Geralt -->
+  <polygon points="180,215 330,205 305,232 200,232" fill="#020617"/>
+  <circle cx="245" cy="182" r="9" fill="#cbd5e1"/>
+  <path d="M230,215 L236,192 L255,192 L262,215 Z" fill="#1e293b"/>
+  <!-- Glowing Magical Firefly -->
+  <circle cx="435" cy="130" r="18" fill="#fef08a" fill-opacity="0.25"/>
+  <circle cx="435" cy="130" r="6" fill="#fef9c3"/>
+  <path d="M315,190 Q375,165 422,136" fill="none" stroke="#fef08a" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="20" y="28" fill="#cbd5e1" font-family="monospace" font-size="13">PANEL 06 // LOCKED SYMMETRICAL WIDE // POINT-OF-NO-RETURN</text>
+</svg>
+```
+
+* **Shot Type & Camera Movement:** **Locked Symmetrical Long Shot** across glassy, fog-choked waters as Geralt’s skiff glides after a single luminescent wisp; transitions inside the dwarf cottage to an agonizingly slow, silent **Close-Up Push-In** on Geralt’s face.
+* **Lighting & Color Script:** Monochromatic blue-grey fog (`#94a3b8`) where the *only* warm point source in the entire frame is the golden magical firefly containing Ciri’s lifeforce.
+* **Staging & Action:** Having lifted Uma’s curse at Kaer Morhen to reveal Avallac’h and recruited allies across the Continent (*Brothers in Arms*), Geralt sails alone past shipwrecks and sirens into the Isle of Mists. Inside a barricaded hut, Geralt finds Ciri lifeless on a bed. Thinking himself too late, he pulls her into his arms; the glowing firefly slips into her chest, her fingers twitch against his shoulder, and the camera cuts briefly to Geralt embracing childhood Ciri at Sodden before returning to the present.
+* **Audio & Dialogue:**
+  * *Music:* Minimalist, aching cello solo building into swells of relief (*Words on Wind* / *entalpic* Ciri motif).
+  * *SFX:* Complete absence of ambient music as Geralt opens the cabin door—only creaking floorboards and shallow breathing.
+
+---
+
+### PANEL 07 — ACT II CLIMAX: "The Siege of Kaer Morhen"
+**Quest Reference:** *The Battle of Kaer Morhen* / *Blood on the Battlefield*
+
+![Panel 07 Storyboard Slate](https://placehold.co/800x260/091526/38bdf8.png?text=PANEL+07+%7C+THE+BATTLE+OF+KAER+MORHEN%0ASplit-Spectrum+Clash:+Sorceress+Artillery+vs.+Wild+Hunt+Frost+Portals)
+
+```svg
+<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="300" fill="#090d16"/>
+  <!-- Left Warm Fire Artillery vs Right Cold Wild Hunt Frost -->
+  <circle cx="140" cy="90" r="140" fill="#ea580c" fill-opacity="0.25"/>
+  <circle cx="670" cy="140" r="160" fill="#0284c7" fill-opacity="0.28"/>
+  <!-- Courtyard Walls -->
+  <rect x="0" y="235" width="800" height="65" fill="#020617"/>
+  <rect x="70" y="135" width="65" height="100" fill="#1e293b"/>
+  <!-- Ciri Elder Blood Shockwave Dome -->
+  <circle cx="400" cy="235" r="145" fill="#a7f3d0" fill-opacity="0.18" stroke="#6ee7b7" stroke-width="3"/>
+  <circle cx="400" cy="235" r="85" fill="#ecfdf5" fill-opacity="0.32"/>
+  <!-- Ciri Kneeling Over Vesemir -->
+  <polygon points="390,235 400,192 412,235" fill="#f8fafc"/>
+  <rect x="368" y="226" width="32" height="9" rx="3" fill="#64748b"/>
+  <!-- Eredin & Caranthir Shielding Against Blast -->
+  <polygon points="585,235 600,165 622,235" fill="#020617" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="20" y="28" fill="#bae6fd" font-family="monospace" font-size="13">PANEL 07 // AUDIO DROP TO DEAFENING RING // ELDER BLOOD ERUPTION</text>
+</svg>
+```
+
+* **Shot Type & Camera Movement:** **Sweeping War-Epic Sequence** cutting rapidly between Yennefer straining to hold the protective magical dome, Geralt and Lambert closing Navigator portals in the woods with dimeritium bombs, Eskel dueling Caranthir, and a devastating **Slow-Motion Low Angle** in the inner courtyard.
+* **Lighting & Color Script:** Thermal collision across the frame—blazing orange fireballs from Triss on the ramparts clashing against encroaching glacier-blue rifts, culminating in blinding teal-white Elder Blood energy (`#6ee7b7`).
+* **Staging & Action:** Overwhelmed as Caranthir freezes the defenders solid, Vesemir shields Ciri from Imlerith and Eredin. Pinned against a stone pillar, Vesemir stabs Imlerith with a dagger to buy Ciri a chance, and Imlerith snaps the old Witcher’s neck. Grief triggers an uncontrollable eruption of Ciri’s Elder Blood scream, shattering armor and forcing Eredin to sound a retreat before Kaer Morhen collapses—followed at dawn by Vesemir’s funeral pyre and a quiet snowball fight (if chosen) to restore Ciri’s confidence.
+* **Audio & Dialogue:**
+  * *SFX:* Crunch of armor, roaring portals—cutting to muffled underwater silence and a high-pitched tinnitus ring at the moment of Vesemir’s death, shattered by Ciri’s layered, otherworldly scream.
+  * *Dialogue (Vesemir):* *"Fly, little swallow... Now you always were an unruly child. I adored that about you."*
+
+---
+
+### PANEL 08 — ACT III: "Vengeance Atop Bald Mountain"
+**Quest Reference:** *Bald Mountain*
+
+![Panel 08 Storyboard Slate](https://placehold.co/800x280/2e0911/f87171.png?text=PANEL+08+%7C+BALD+MOUNTAIN+SABBATH%0AParallel+Crosscut:+Subterranean+Crones+Lair+%2F+Summit+Duel+vs.+Imlerith)
+
+* **Shot Type & Camera Movement:** **Parallel Crosscutting Montage** alternating between frantic whip-pans tracking Ciri’s emerald teleport-dashes underground and heavy, grounded **Close-Quarters Combat Framing** at the fire-lit mountain peak.
+* **Lighting & Color Script:** Blood-red bonfire embers and charred granite at the summit (`#ef4444`) juxtaposed against dank subterranean cavern greens and ritualistic bone totems below.
+* **Staging & Action:** Slipping out of Kaer Morhen together, Geralt and Ciri crash the Crones’ annual Sabbath on Bald Mountain. Below the roots of the Whispering Oak, Ciri slays Brewess and Whispess, though Weavess escapes clutching Vesemir’s wolf medallion. Above, Imlerith discards his shield and teleports behind Geralt; pinned by the throat in a vice grip, Geralt presses his palm directly against Imlerith’s steel faceplate, unleashing a point-blank *Igni* stream before crushing him with his own mace.
+* **Audio & Dialogue:**
+  * *Dialogue (Imlerith):* *"Who taught you to fight like this?"*
+  * *Dialogue (Geralt):* *"The Witcher you slew."*
+
+---
+
+### PANEL 09 — ACT III FINALE: "On Thin Ice & The White Frost"
+**Quest Reference:** *Through Time and Space* / *On Thin Ice* / *Tedd Deireadh, The Final Age*
+
+![Panel 09 Storyboard Slate](https://placehold.co/800x260/082f49/e0f2fe.png?text=PANEL+09+%7C+UNDVIK+%26+TOR+GVALCH%27CA%0AExtreme+Scale+Contrast:+Ciri+Steps+Into+the+Conjunction+Vortex)
+
+```svg
+<svg viewBox="0 0 800 320" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="frostVortex" cx="50%" cy="20%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#bae6fd"/>
+      <stop offset="75%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#020617"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="320" fill="url(#frostVortex)"/>
+  <!-- Towering Elven Spire (Tor Gvalch'ca) -->
+  <polygon points="345,280 382,35 418,35 455,280" fill="#0f172a"/>
+  <!-- Radiant Portal Slit -->
+  <polygon points="392,165 408,165 414,275 386,275" fill="#f8fafc"/>
+  <!-- Jagged Ice Cliff Foreground -->
+  <polygon points="0,275 800,275 800,320 0,320" fill="#020617"/>
+  <!-- Tiny Ciri Silhouette Entering Portal -->
+  <polygon points="396,275 400,248 404,275" fill="#020617"/>
+  <!-- Geralt Silhouette Watching from Threshold -->
+  <circle cx="255" cy="240" r="6" fill="#020617"/>
+  <polygon points="246,275 250,247 260,247 264,275" fill="#020617"/>
+  <text x="20" y="300" fill="#e0f2fe" font-family="monospace" font-size="12">PANEL 09 // EXTREME SCALE CONTRAST // FLASHBACK MONTAGE TRIGGER</text>
+</svg>
+```
+
+* **Shot Type & Camera Movement:** Brutal, claustrophobic deck-level tracking aboard the ice-locked *Naglfar* off Skellige’s Marlin Coast, expanding into a **Towering Vertical Tilt** up the ancient elven lighthouse *Tor Gvalch’ca* as a second Conjunction of the Spheres rips open the sky.
+* **Lighting & Color Script:** Blinding, overexposed celestial white (`#ffffff`) bleeding down from the dimensional rift against pitch-black silhouettes of jagged Skellige basalt and shattered ice.
+* **Staging & Action:** After using the Sunstone to lure the *Naglfar* into an ambush by Nilfgaardian and Skellige fleets, Ciri shatters Caranthir’s navigator staff and Geralt defeats both Caranthir and King Eredin in single combat. With Eredin’s dying breath claiming Avallac’h betrayed them, Geralt and Yennefer race through falling meteors and rifts to *Tor Gvalch’ca*—only to learn Ciri herself asked Avallac’h to open the gate. Determined to stop the apocalyptic White Frost forever, Ciri bids Geralt farewell and walks into the portal as rapid, warm-toned flashbacks replay the key parenting moments that determine whether she survives.
+* **Audio & Dialogue:**
+  * *Dialogue (Ciri):* *"What can you know about saving the world, silly? You're but a witcher. This is my story, not yours. You must let me finish telling it."*
+
+---
+
+### PANEL 10 — EPILOGUE: "Something Ends, Something Begins"
+**Quest Reference:** *Something Ends, Something Begins*
+
+![Panel 10 Storyboard Slate](https://placehold.co/800x280/1c1917/fde68a.png?text=PANEL+10+%7C+THREE+BRANCHING+CODAS%0A%5BA%5D+Silver+Sword+Zireael+%7C+%5BB%5D+Winter+Farewell+%7C+%5BC%5D+Crookback+Swamp)
+
+| Ending Branch | Visual Palette & Camera Framing | Narrative & Staging Beat |
+| :--- | :--- | :--- |
+| **Branch A: The Witcher Path** | **Warm Autumn Gold (`#fde68a`)** — Intimate two-shot across a sunlit wooden table at the White Orchard inn. | Geralt retrieves a mastercrafted silver sword inscribed *Zireael* ("Swallow") and presents it to a hooded figure waiting at the tavern—revealing Ciri alive and beginning her life free on the Path. |
+| **Branch B: The Empress Path** | **Crisp Winter Silver (`#e2e8f0`)** — Melancholic wide landscape shot across snow-blanketed White Orchard. | Having visited Emperor Emhyr earlier, Ciri spends one final morning hunting a forktail with Geralt before tearfully handing him her sword to accept her political responsibility in Nilfgaard. |
+| **Branch C: The Tragic Path** | **Desaturated Swamp Grey (`#44403c`)** — Slow, ascending crane pull-out through dead trees into black screen. | Believing Ciri perished in the White Frost, a hollow Geralt hunts down Weavess in Crookback Bog to reclaim Vesemir’s wolf medallion, slumping forward in grief as drowners and necrophages swarm the cabin. |
+
+https://www.google.com/imgres?q=the%20witcher%203&imgurl=https%3A%2F%2Fthumb.wikimedia.org%2Fwikipedia%2Fen%2Fthumb%2F0%2F0c%2FWitcher_3_cover_art.jpg%2F250px-Witcher_3_cover_art.jpg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dparser%26utm_content%3Dthumbnail&imgrefurl=https%3A%2F%2Fen.wikipedia.org%2Fwiki%2FThe_Witcher_3%3A_Wild_Hunt&docid=vS1DhpR2weCqPM&tbnid=SjT2wqe3va6n7M&vet=12ahUKEwjaqvOMuIWYAxWHZ0EAHU-VAJsQnPAOegQIQBAA..i&w=250&h=375&hcb=2&ved=2ahUKEwjaqvOMuIWYAxWHZ0EAHU-VAJsQnPAOegQIQBAA
+https://www.google.com/imgres?q=the%20witcher%203&imgurl=https%3A%2F%2Fstatic0.colliderimages.com%2Fwordpress%2Fwp-content%2Fuploads%2F2026%2F09%2Fthe-witcher-3-geralt-of-rivia.jpg%3Fw%3D1600%26h%3D1200%26fit%3Dcrop&imgrefurl=https%3A%2F%2Fcollider.com%2Fthe-witcher-3-remaster-update-file-size%2F&docid=kl8vgyx1puQ2TM&tbnid=NRsFh1bvwimlWM&vet=12ahUKEwjaqvOMuIWYAxWHZ0EAHU-VAJsQnPAOegUIqwEQAA..i&w=1600&h=1000&hcb=2&ved=2ahUKEwjaqvOMuIWYAxWHZ0EAHU-VAJsQnPAOegUIqwEQAA
+https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfjA7sg8B4sGoOyKUBF4dgUj_hK-Vwz0p_00TZGnECiw&s=10
+https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSxN_tCq6tvcvPjtzRryw1ZGMOE0-3UCzFqrCygtOcSkA&s=10

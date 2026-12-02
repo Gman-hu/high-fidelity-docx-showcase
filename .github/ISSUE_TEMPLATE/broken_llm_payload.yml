@@ -1,0 +1,32 @@
+name: Submit a Chaotic LLM Payload
+description: Found a wild GPT/Claude/Gemini/DeepSeek Markdown or LaTeX snippet that broke another converter? Test us or report an edge case.
+title: "[Payload Sample]: "
+labels: ["chaos-payload"]
+body:
+  - type: dropdown
+    id: source_model
+    attributes:
+      label: Upstream Model / Orchestrator
+      options:
+        - OpenAI (GPT-4o / o3 / GPT-5)
+        - Anthropic Claude
+        - Google Gemini
+        - DeepSeek / Llama / Mistral
+        - n8n / Make.com / Dify / LangChain
+    validations:
+      required: true
+  - type: textarea
+    id: raw_payload
+    attributes:
+      label: Raw Anonymized LLM Output
+      description: Paste the exact raw Markdown, LaTeX, HTML, Mermaid, or stitched JSON snippet (remove any confidential client data first).
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: expected_behavior
+    attributes:
+      label: Expected Word (.docx) Rendering
+      placeholder: "e.g., 9-column financial table should switch to Landscape without splitting header words; inline LaTeX should render as native Word <m:oMath>."
+    validations:
+      required: true

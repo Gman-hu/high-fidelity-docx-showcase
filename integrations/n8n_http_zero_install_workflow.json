@@ -1,0 +1,60 @@
+{
+  "name": "HFDCE Zero-Install AI Markdown to Corporate DOCX",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://ast-document-engine-api.onrender.com/v1/compile",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_HFDCE_API_KEY"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"markdown_payload\": \"# Weekly AI Operations Brief\\n\\n| Metric | Value |\\n|---|---|\\n| Compile Time | 15 ms |\\n\\n$$ E = mc^2 $$\",\n  \"template_preset\": \"auto\",\n  \"delivery_mode\": \"auto\"\n}",
+        "options": {}
+      },
+      "id": "2",
+      "name": "HFDCE Compile API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "compiled_docx_base64",
+        "options": {
+          "fileName": "={{ $json.filename || 'Compiled_Report.docx' }}",
+          "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        }
+      },
+      "id": "3",
+      "name": "Convert Base64 to .docx File",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [720, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "HFDCE Compile API", "type": "main", "index": 0 }]]
+    },
+    "HFDCE Compile API": {
+      "main": [[{ "node": "Convert Base64 to .docx File", "type": "main", "index": 0 }]]
+    }
+  }
+}

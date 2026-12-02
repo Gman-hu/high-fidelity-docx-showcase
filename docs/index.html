@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HFDCE — Stateless AI-to-DOCX Compilation API (13–15 ms)</title>
+  <meta name="description" content="Compile erratic GPT, Claude, and Gemini Markdown, native OMML LaTeX equations, 10-column tables, and Mermaid diagrams into governed corporate .docx templates in 15ms." />
+  <link rel="preconnect" href="https://challenges.cloudflare.com" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <style>
+    :root {
+      --bg: #090d16;
+      --panel: #111827;
+      --panel-alt: #0f172a;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --blue: #3b82f6;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    header { border-bottom: 1px solid var(--border); padding: 18px 0; position: sticky; top: 0; background: rgba(9,13,22,0.92); backdrop-filter: blur(10px); z-index: 20; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+    .badge { font-family: var(--mono); font-size: 0.75rem; padding: 3px 8px; border-radius: 999px; background: rgba(16,185,129,0.14); color: var(--accent); border: 1px solid rgba(16,185,129,0.35); }
+    .nav-links { display: flex; gap: 20px; align-items: center; font-size: 0.92rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.92rem; cursor: pointer; border: 1px solid transparent; transition: 0.15s ease; text-decoration: none !important; }
+    .btn-primary { background: var(--accent); color: #04130d; }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-outline { background: var(--panel); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--accent); }
+    .hero { padding: 68px 0 48px; text-align: center; }
+    .hero h1 { font-size: clamp(2rem, 4.4vw, 3.25rem); line-height: 1.12; letter-spacing: -0.03em; max-width: 920px; margin: 16px auto; }
+    .hero p { color: var(--muted); font-size: 1.12rem; max-width: 760px; margin: 0 auto 28px; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 36px 0 12px; }
+    .metric-card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; text-align: left; }
+    .metric-val { font-family: var(--mono); font-size: 1.35rem; font-weight: 700; color: var(--accent); }
+    .metric-lbl { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+    section { padding: 48px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.75rem; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab-btn { background: var(--panel); color: var(--muted); border: 1px solid var(--border); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.86rem; font-weight: 600; }
+    .tab-btn.active { background: rgba(16,185,129,0.15); color: var(--accent); border-color: var(--accent); }
+    .proof-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+    @media (max-width: 860px) { .proof-grid { grid-template-columns: 1fr; } }
+    .pane { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .pane-head { padding: 12px 16px; background: var(--panel-alt); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.84rem; font-family: var(--mono); color: var(--muted); }
+    pre { padding: 16px; overflow-x: auto; font-family: var(--mono); font-size: 0.82rem; color: #d1fae5; white-space: pre-wrap; word-break: break-word; max-height: 480px; overflow-y: auto; flex: 1; }
+    .preview-wrap { padding: 16px; text-align: center; background: #0b1120; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .preview-wrap img { max-width: 100%; max-height: 410px; object-fit: contain; border-radius: 6px; border: 1px solid var(--border); margin: 0 auto; background: #fff; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .price-card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+    .price-card.featured { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(16,185,129,0.3); }
+    .price-num { font-size: 2.2rem; font-weight: 800; margin: 10px 0 4px; }
+    .price-num span { font-size: 0.95rem; font-weight: 400; color: var(--muted); }
+    ul.feats { list-style: none; margin: 18px 0 24px; font-size: 0.92rem; }
+    ul.feats li { margin-bottom: 10px; padding-left: 20px; position: relative; color: #d1d5db; }
+    ul.feats li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+    input[type="email"] { width: 100%; padding: 11px 14px; border-radius: 8px; border: 1px solid var(--border); background: #070b13; color: var(--text); font-size: 0.95rem; margin-bottom: 12px; }
+    .reveal-box { display: none; margin-top: 14px; padding: 14px; border-radius: 8px; background: rgba(16,185,129,0.1); border: 1px solid var(--accent); font-family: var(--mono); font-size: 0.85rem; word-break: break-all; }
+    .claim-banner { display: none; margin: 20px 0; padding: 20px; border-radius: 12px; background: rgba(59,130,246,0.12); border: 1px solid var(--blue); }
+    footer { border-top: 1px solid var(--border); padding: 32px 0; color: var(--muted); font-size: 0.86rem; text-align: center; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <span>HFDCE Cloud API</span>
+      <span class="badge">v3.1.0 · Rust PyO3</span>
+    </div>
+    <div class="nav-links">
+      <a href="#proofs">Before/After Proofs</a>
+      <a href="#quickstart">30s Quickstart</a>
+      <a href="#pricing">Get API Key</a>
+      <a href="https://ast-document-engine-api.onrender.com/docs" target="_blank" rel="noopener">Swagger /docs ↗</a>
+      <a href="https://github.com/Gman-hu/high-fidelity-docx-showcase" class="btn btn-outline" target="_blank" rel="noopener">GitHub Repo</a>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div id="checkoutClaimBanner" class="claim-banner">
+    <strong>Subscription Confirmed — Claim Your Production API Key</strong>
+    <p id="checkoutClaimStatus" style="margin-top:6px;color:var(--muted);">Verifying your Polar checkout session...</p>
+    <div id="checkoutKeyDisplay" class="reveal-box" style="display:none;"></div>
+  </div>
+
+  <div class="hero">
+    <span class="badge">Stateless io.BytesIO RAM · Zero Disk Writes · Zero Data Retention</span>
+    <h1>Turn Chaotic LLM Streams into Governed Corporate Word Documents in 15 ms.</h1>
+    <p>Deterministic AST compilation from erratic GPT, Claude, and Gemini outputs—editable <code>&lt;m:oMath&gt;</code> equations, auto-scaled Landscape financial matrices, Mermaid/SVG diagrams, and code blocks—straight into your branded <code>.docx</code> template.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a href="#pricing" class="btn btn-primary">Mint Free Sandbox Key (100 Docs/Mo)</a>
+      <a href="https://ast-document-engine-api.onrender.com/docs" target="_blank" rel="noopener" class="btn btn-outline">Test Live in Swagger UI</a>
+    </div>
+
+    <div class="metrics">
+      <div class="metric-card"><div class="metric-val">13–15 ms</div><div class="metric-lbl">Warm/Cold Rust PyO3 Compile</div></div>
+      <div class="metric-card"><div class="metric-val">100% Native</div><div class="metric-lbl">Editable Word &lt;m:oMath&gt; XML</div></div>
+      <div class="metric-card"><div class="metric-val">0 Defects</div><div class="metric-lbl">ECMA-376 Strict OOXML Gate</div></div>
+      <div class="metric-card"><div class="metric-val">0 Bytes Stored</div><div class="metric-lbl">Ephemeral RAM Execution</div></div>
+    </div>
+  </div>
+
+  <section id="proofs">
+    <h2>Inspect the Binary Proof (Raw LLM Text vs. Compiled Word `.docx`)</h2>
+    <p class="sub">Select any stress-test vector below and download the compiled <code>.docx</code> to verify editable equations, preserved headers, and exact table geometry in Microsoft Word.</p>
+    <div class="tabs" id="sampleTabs"></div>
+    <div class="proof-grid">
+      <div class="pane">
+        <div class="pane-head">
+          <span id="rawTitle">input_raw_llm.txt</span>
+          <a id="rawDownloadLink" href="#" target="_blank" rel="noopener">View Full Raw .txt ↗</a>
+        </div>
+        <pre id="rawSnippet"></pre>
+      </div>
+      <div class="pane">
+        <div class="pane-head">
+          <span id="docxTitle">Compiled Microsoft Word Preview (Page 1)</span>
+          <span style="color:var(--accent);">0 OOXML Defects</span>
+        </div>
+        <div class="preview-wrap">
+          <img id="previewImg" src="./assets/previews/05_executive_launch_audit.png" alt="Compiled Word Page Preview" />
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+            <a id="docxDownloadBtn" href="#" class="btn btn-primary">Download Real .docx Binary</a>
+            <a href="https://github.com/Gman-hu/high-fidelity-docx-showcase/issues/new?template=broken_llm_payload.yml" target="_blank" rel="noopener" class="btn btn-outline">Challenge With Your Payload</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quickstart">
+    <h2>30-Second Copy-Paste Quickstart</h2>
+    <p class="sub">Works with n8n, Make.com, Dify (<code>/openapi.json</code>), LangChain, CrewAI, cURL, and PowerShell.</p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="setCodeTab('curl', this)">Bash / cURL</button>
+      <button class="tab-btn" onclick="setCodeTab('ps', this)">Windows PowerShell</button>
+      <button class="tab-btn" onclick="setCodeTab('n8n', this)">n8n / Make.com</button>
+    </div>
+    <div class="pane">
+      <div class="pane-head">
+        <span>POST https://ast-document-engine-api.onrender.com/v1/compile</span>
+        <button class="btn btn-outline" style="padding:4px 10px;font-size:0.78rem;" onclick="copyQuickstart()">Copy Snippet</button>
+      </div>
+      <pre id="quickstartCode"></pre>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2>Instant Self-Serve API Keys ("Game Demo" Tiers)</h2>
+    <p class="sub">Test 100% of our high-fidelity moats free on Sandbox. Upgrade anytime to strip the footer watermark for client production.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div>
+          <span class="badge">Game Demo Tier</span>
+          <h3 style="margin-top:10px;">Sandbox</h3>
+          <div class="price-num">$0 <span>/ month</span></div>
+          <p style="color:var(--muted);font-size:0.88rem;">100 documents / month · Instant on-screen key</p>
+          <ul class="feats">
+            <li>Unlocks 100% of AST Engine Moats</li>
+            <li>Native Word <code>&lt;m:oMath&gt;</code> &amp; Landscape Tables</li>
+            <li>Corporate <code>.docx</code> Template Injection</li>
+            <li>Includes <em>"Generated by High-Fidelity Engine"</em> footer watermark</li>
+          </ul>
+        </div>
+        <form id="sandboxForm" onsubmit="issueSandboxKey(event)">
+          <input type="email" id="sandboxEmail" placeholder="you@company.com" required />
+          <div id="turnstileWidget" style="margin-bottom:12px;"></div>
+          <button type="submit" id="sandboxBtn" class="btn btn-outline" style="width:100%;">Generate Free Sandbox Key</button>
+          <div id="sandboxReveal" class="reveal-box"></div>
+        </form>
+      </div>
+
+      <div class="price-card featured">
+        <div>
+          <span class="badge">Most Popular</span>
+          <h3 style="margin-top:10px;">Startup</h3>
+          <div class="price-num">$19 <span>/ month</span></div>
+          <p style="color:var(--muted);font-size:0.88rem;">3,000 documents / month (~$0.006 / doc)</p>
+          <ul class="feats">
+            <li><strong>100% Clean Output (Zero Watermark)</strong></li>
+            <li>Full Corporate Branded Template Write-Back</li>
+            <li>Editable OMML Equations &amp; Auto-Scaled Tables</li>
+            <li>Mermaid, SVG &amp; Syntax-Highlighted Code Blocks</li>
+          </ul>
+        </div>
+        <a id="startupCheckoutBtn" href="#pricing" class="btn btn-primary" style="width:100%;">Subscribe — Startup ($19/mo)</a>
+      </div>
+
+      <div class="price-card">
+        <div>
+          <span class="badge" style="color:#60a5fa;border-color:rgba(96,165,250,0.4);background:rgba(96,165,250,0.12);">Enterprise Scale</span>
+          <h3 style="margin-top:10px;">Scale</h3>
+          <div class="price-num">$49 <span>/ month</span></div>
+          <p style="color:var(--muted);font-size:0.88rem;">10,000 documents / month (~$0.0049 / doc)</p>
+          <ul class="feats">
+            <li>Everything in Startup (Unwatermarked)</li>
+            <li><strong>5-Min Ephemeral AWS S3 Pre-Signed URLs</strong> (&gt;4.5 MB multimodal reports)</li>
+            <li>Custom <code>docProps/core.xml</code> SharePoint Metadata</li>
+            <li>Priority API Routing &amp; Direct Support</li>
+          </ul>
+        </div>
+        <a id="scaleCheckoutBtn" href="#pricing" class="btn btn-outline" style="width:100%;">Subscribe — Scale ($49/mo)</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="container">
+    High-Fidelity Document Compilation Engine (HFDCE) · Stateless Cloud Workflow API ·
+    <a href="https://github.com/Gman-hu/high-fidelity-docx-showcase">GitHub</a> ·
+    <a href="https://ast-document-engine-api.onrender.com/health">System Health</a>
+  </div>
+</footer>
+
+<script>
+  const HFDCE_PORTAL_CONFIG = {
+    REPO_RAW_BASE: "https://raw.githubusercontent.com/Gman-hu/high-fidelity-docx-showcase/main",
+    WORKER_BASE_URL: "https://hfdce-key-broker.YOUR_SUBDOMAIN.workers.dev",
+    TURNSTILE_SITE_KEY: "",
+    POLAR_STARTUP_URL: "",
+    POLAR_SCALE_URL: ""
+  };
+
+  let activeApiKey = localStorage.getItem("hfdce_last_key") || "hf_sandbox_YOUR_KEY_HERE";
+  let turnstileToken = "";
+  let turnstileWidgetId = null;
+
+  const SAMPLES = [
+    {
+      slug: "05_executive_launch_audit",
+      label: "05 · Executive Brief (15ms)",
+      docx: "05_executive_launch_audit_compiled.docx",
+      snippet: `# Q4 Autonomous Operations & Cloud Margin Brief\n\n## 1.0 Executive Telemetry Matrix\n| Subsystem | Runtime Kernel | Median Latency | Conservation Score |\n| :--- | :--- | ---: | ---: |\n| OmniParser + AST Mapper | Rust PyO3 (abi3) | 13.0 ms | 1.0000 |\n| Geometric Table Scaler | Exact 9,026-Twip Grid | 1.4 ms | 1.0000 |\n\n$$H(X) = -\\sum_{i=1}^{n} P(x_i) \\log_2 P(x_i) \\quad \\Longrightarrow \\quad \\Delta_{\\text{leak}} = 0$$`
+    },
+    {
+      slug: "01_academic_stem",
+      label: "01 · Academic STEM & SVG",
+      docx: "01_academic_stem_compiled.docx",
+      snippet: `[TRANSMISSION DESYNCHRONIZED — 5 STITCHED JSON ENVELOPES]\n# Unified Kohn-Sham DFT & Multi-Agent Game Theory Matrix\n\nIncludes nested LaTeX Hamiltonians -> Native Word <m:oMath>,\n10 trapped inline <svg> plates -> crisp 144-DPI vector slates,\nand an 8-column matrix auto-promoted to a 15,398-twip Landscape island.`
+    },
+    {
+      slug: "02_financial_crm_ledger",
+      label: "02 · Enterprise CRM Ledger",
+      docx: "02_financial_crm_ledger_compiled.docx",
+      snippet: `[SYSTEM NOTICE: RAW STREAM]\n# High-Value Enterprise Client Portfolio & LTV Risk Matrix\n\nIncludes inline \\sum LTV formulas inside 7-column table cells,\nHTML status pills, Mermaid architecture diagrams, and paired visual slates.`
+    },
+    {
+      slug: "03_ecommerce_multi_envelope",
+      label: "03 · Stitched JSON + HTML",
+      docx: "03_ecommerce_multi_envelope_compiled.docx",
+      snippet: `{"chunk": 1, "content": "# Q4 Omnichannel SKU Velocity..."}\n{"chunk": 2, "content": "<span style='color:green'>ACTIVE</span> | Revenue Equations + 6-Row Ledger"}\n\n100% numeric, equation, and table-row semantic conservation.`
+    },
+    {
+      slug: "04_game_architecture_chronos",
+      label: "04 · 120-Line Code & 10-Col Table",
+      docx: "04_game_architecture_chronos_compiled.docx",
+      snippet: `# Project Chronos — AAA Engine Architecture Bible\n\n- 120+ line HLSL & C++ shader blocks (per-line <w:p> pagination, 0 Word hangs)\n- 10-column studio milestone ledger on Landscape <w:sectPr>\n- Automatic SSRF neutralization on internal 192.168.1.99 image traps`
+    }
+  ];
+
+  function selectSample(idx) {
+    const s = SAMPLES[idx];
+    document.querySelectorAll("#sampleTabs .tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+    document.getElementById("rawTitle").textContent = `${s.slug}/input_raw_llm.txt`;
+    document.getElementById("rawSnippet").textContent = s.snippet;
+    document.getElementById("rawDownloadLink").href = `${HFDCE_PORTAL_CONFIG.REPO_RAW_BASE}/samples/${s.slug}/input_raw_llm.txt`;
+    document.getElementById("previewImg").src = `./assets/previews/${s.slug}.png`;
+    document.getElementById("docxDownloadBtn").href = `${HFDCE_PORTAL_CONFIG.REPO_RAW_BASE}/samples/${s.slug}/${s.docx}`;
+  }
+
+  let currentCodeLang = "curl";
+  function renderQuickstart() {
+    const snippets = {
+      curl: `curl -sS -X POST "https://ast-document-engine-api.onrender.com/v1/compile" \\
+  -H "Authorization: Bearer ${activeApiKey}" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "markdown_payload": "# Executive AI Brief\\n\\n| Metric | Value |\\n|---|---|\\n| Compile Latency | 15 ms |\\n\\n$$ E = mc^2 $$",
+    "template_preset": "auto"
+  }' | jq -r '.compiled_docx_base64' | base64 -d > Compiled_Brief.docx`,
+      ps: `$Body = @{
+    markdown_payload = "# Executive AI Brief\`n\`n| Metric | Value |\`n|---|---|\`n| Compile Latency | 15 ms |\`n\`n$$ E = mc^2 $$"
+    template_preset  = "auto"
+} | ConvertTo-Json
+
+$Resp = Invoke-RestMethod -Method Post \`
+    -Uri "https://ast-document-engine-api.onrender.com/v1/compile" \`
+    -Headers @{ Authorization = "Bearer ${activeApiKey}" } \`
+    -ContentType "application/json; charset=utf-8" \`
+    -Body ([System.Text.Encoding]::UTF8.GetBytes($Body))
+
+[IO.File]::WriteAllBytes("Compiled_Brief.docx", [Convert]::FromBase64String($Resp.compiled_docx_base64))`,
+      n8n: `// Import zero-install n8n workflow JSON from our GitHub repo:
+// https://github.com/Gman-hu/high-fidelity-docx-showcase/blob/main/integrations/n8n_http_zero_install_workflow.json
+//
+// Or point any HTTP Request node (n8n / Make.com / Zapier / Dify) to:
+// POST https://ast-document-engine-api.onrender.com/v1/compile
+// Header: Authorization: Bearer ${activeApiKey}`
+    };
+    document.getElementById("quickstartCode").textContent = snippets[currentCodeLang];
+  }
+
+  function setCodeTab(lang, btn) {
+    currentCodeLang = lang;
+    btn.parentElement.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderQuickstart();
+  }
+
+  function copyQuickstart() {
+    navigator.clipboard.writeText(document.getElementById("quickstartCode").textContent);
+  }
+
+  function downloadKeyBackup(key, tier) {
+    const blob = new Blob([`HFDCE ${tier.toUpperCase()} API KEY\nKey: ${key}\nEndpoint: https://ast-document-engine-api.onrender.com/v1/compile\nDocs: https://ast-document-engine-api.onrender.com/docs\n`], { type: "text/plain" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `hfdce_${tier}_api_key.txt`;
+    a.click();
+  }
+
+  async function issueSandboxKey(e) {
+    e.preventDefault();
+    const reveal = document.getElementById("sandboxReveal");
+    const email = document.getElementById("sandboxEmail").value.trim();
+    reveal.style.display = "block";
+
+    if (!HFDCE_PORTAL_CONFIG.TURNSTILE_SITE_KEY || HFDCE_PORTAL_CONFIG.WORKER_BASE_URL.includes("YOUR_SUBDOMAIN")) {
+      reveal.innerHTML = "Key broker connecting in Phase 3 — test live right now via <a href='https://ast-document-engine-api.onrender.com/docs' target='_blank'>Swagger /docs</a>.";
+      return;
+    }
+
+    reveal.textContent = "Minting your 100-doc/mo Sandbox key...";
+    try {
+      const resp = await fetch(`${HFDCE_PORTAL_CONFIG.WORKER_BASE_URL}/issue-sandbox`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, turnstile_token: turnstileToken })
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error || "Key issuance failed.");
+
+      activeApiKey = data.key;
+      localStorage.setItem("hfdce_last_key", data.key);
+      renderQuickstart();
+      reveal.innerHTML = `<strong>Your Sandbox Key (Save Now):</strong><br/><code>${data.key}</code><br/><button type="button" class="btn btn-primary" style="margin-top:10px;padding:6px 12px;font-size:0.8rem;" onclick="downloadKeyBackup('${data.key}','sandbox')">Download .txt Backup</button>`;
+      if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
+    } catch (err) {
+      reveal.textContent = err.message;
+    }
+  }
+
+  async function checkPolarCheckoutReturn() {
+    const params = new URLSearchParams(window.location.search);
+    const checkoutId = params.get("checkout_id");
+    if (!checkoutId || HFDCE_PORTAL_CONFIG.WORKER_BASE_URL.includes("YOUR_SUBDOMAIN")) return;
+
+    const banner = document.getElementById("checkoutClaimBanner");
+    const statusEl = document.getElementById("checkoutClaimStatus");
+    const box = document.getElementById("checkoutKeyDisplay");
+    banner.style.display = "block";
+
+    for (let attempt = 0; attempt < 6; attempt++) {
+      try {
+        const resp = await fetch(`${HFDCE_PORTAL_CONFIG.WORKER_BASE_URL}/claim-checkout?checkout_id=${encodeURIComponent(checkoutId)}`);
+        const data = await resp.json();
+        if (resp.ok && data.key) {
+          activeApiKey = data.key;
+          localStorage.setItem("hfdce_last_key", data.key);
+          renderQuickstart();
+          statusEl.textContent = `Your ${data.tier.toUpperCase()} subscription is active! Copy and download your key below (shown once):`;
+          box.style.display = "block";
+          box.innerHTML = `<code>${data.key}</code><br/><button type="button" class="btn btn-primary" style="margin-top:10px;" onclick="downloadKeyBackup('${data.key}','${data.tier}')">Download Key (.txt)</button>`;
+          return;
+        }
+      } catch (_) {}
+      await new Promise(r => setTimeout(r, 2000));
+    }
+    statusEl.textContent = "Payment received — finalizing key provisioning. Refresh this page in 5 seconds.";
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const tabWrap = document.getElementById("sampleTabs");
+    SAMPLES.forEach((s, idx) => {
+      const b = document.createElement("button");
+      b.className = "tab-btn" + (idx === 0 ? " active" : "");
+      b.textContent = s.label;
+      b.onclick = () => selectSample(idx);
+      tabWrap.appendChild(b);
+    });
+    selectSample(0);
+    renderQuickstart();
+
+    if (HFDCE_PORTAL_CONFIG.POLAR_STARTUP_URL) document.getElementById("startupCheckoutBtn").href = HFDCE_PORTAL_CONFIG.POLAR_STARTUP_URL;
+    if (HFDCE_PORTAL_CONFIG.POLAR_SCALE_URL) document.getElementById("scaleCheckoutBtn").href = HFDCE_PORTAL_CONFIG.POLAR_SCALE_URL;
+
+    if (HFDCE_PORTAL_CONFIG.TURNSTILE_SITE_KEY && window.turnstile) {
+      turnstileWidgetId = window.turnstile.render("#turnstileWidget", {
+        sitekey: HFDCE_PORTAL_CONFIG.TURNSTILE_SITE_KEY,
+        callback: (tok) => { turnstileToken = tok; }
+      });
+    }
+    checkPolarCheckoutReturn();
+  });
+</script>
+</body>
+</html>
