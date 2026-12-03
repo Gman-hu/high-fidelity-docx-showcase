@@ -6,7 +6,7 @@
   <title>HFDCE — Stateless AI-to-DOCX Compilation API (13–15 ms)</title>
   <meta name="description" content="Compile erratic GPT, Claude, and Gemini Markdown, native OMML LaTeX equations, 10-column tables, and Mermaid diagrams into governed corporate .docx templates in 15ms." />
   <link rel="preconnect" href="https://challenges.cloudflare.com" />
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" async defer></script>
   <style>
     :root {
       --bg: #090d16;
@@ -354,12 +354,16 @@ $Resp = Invoke-RestMethod -Method Post \`
       if (!resp.ok) throw new Error(data.error || "Key issuance failed.");
 
       activeApiKey = data.key;
-      localStorage.setItem("hfdce_last_key", data.key);
+      localStorage.setItem("hfdce_last_key", data.key); if (window.location.search.includes("checkout_id=")) { window.history.replaceState({}, document.title, window.location.pathname); }
       renderQuickstart();
       reveal.innerHTML = `<strong>Your Sandbox Key (Save Now):</strong><br/><code>${data.key}</code><br/><button type="button" class="btn btn-primary" style="margin-top:10px;padding:6px 12px;font-size:0.8rem;" onclick="downloadKeyBackup('${data.key}','sandbox')">Download .txt Backup</button>`;
-      if (window.turnstile && turnstileWidgetId !== null) window.turnstile.reset(turnstileWidgetId);
     } catch (err) {
       reveal.textContent = err.message;
+    } finally {
+      if (window.turnstile && turnstileWidgetId !== null) {
+        turnstileToken = "";
+        window.turnstile.reset(turnstileWidgetId);
+      }
     }
   }
 
@@ -379,7 +383,7 @@ $Resp = Invoke-RestMethod -Method Post \`
         const data = await resp.json();
         if (resp.ok && data.key) {
           activeApiKey = data.key;
-          localStorage.setItem("hfdce_last_key", data.key);
+          localStorage.setItem("hfdce_last_key", data.key); if (window.location.search.includes("checkout_id=")) { window.history.replaceState({}, document.title, window.location.pathname); }
           renderQuickstart();
           statusEl.textContent = `Your ${data.tier.toUpperCase()} subscription is active! Copy and download your key below (shown once):`;
           box.style.display = "block";
@@ -407,12 +411,17 @@ $Resp = Invoke-RestMethod -Method Post \`
     if (HFDCE_PORTAL_CONFIG.POLAR_STARTUP_URL) document.getElementById("startupCheckoutBtn").href = HFDCE_PORTAL_CONFIG.POLAR_STARTUP_URL;
     if (HFDCE_PORTAL_CONFIG.POLAR_SCALE_URL) document.getElementById("scaleCheckoutBtn").href = HFDCE_PORTAL_CONFIG.POLAR_SCALE_URL;
 
-    if (HFDCE_PORTAL_CONFIG.TURNSTILE_SITE_KEY && window.turnstile) {
-      turnstileWidgetId = window.turnstile.render("#turnstileWidget", {
-        sitekey: HFDCE_PORTAL_CONFIG.TURNSTILE_SITE_KEY,
-        callback: (tok) => { turnstileToken = tok; }
-      });
-    }
+    window.onTurnstileLoad = function () {
+      if (HFDCE_PORTAL_CONFIG.TURNSTILE_SITE_KEY && window.turnstile && turnstileWidgetId === null) {
+        turnstileWidgetId = window.turnstile.render("#turnstileWidget", {
+          sitekey: HFDCE_PORTAL_CONFIG.TURNSTILE_SITE_KEY,
+          callback: (tok) => { turnstileToken = tok; },
+          "expired-callback": () => { turnstileToken = ""; },
+          "error-callback": () => { turnstileToken = ""; }
+        });
+      }
+    };
+    window.onTurnstileLoad();
     checkPolarCheckoutReturn();
   });
 </script>
