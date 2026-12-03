@@ -377,23 +377,31 @@ $Resp = Invoke-RestMethod -Method Post \`
     const box = document.getElementById("checkoutKeyDisplay");
     banner.style.display = "block";
 
-    for (let attempt = 0; attempt < 6; attempt++) {
+        for (let attempt = 1; attempt <= 25; attempt++) {
       try {
         const resp = await fetch(`${HFDCE_PORTAL_CONFIG.WORKER_BASE_URL}/claim-checkout?checkout_id=${encodeURIComponent(checkoutId)}`);
         const data = await resp.json();
-        if (resp.ok && data.key) {
+        if (resp.status === 200 && data.key) {
           activeApiKey = data.key;
-          localStorage.setItem("hfdce_last_key", data.key); if (window.location.search.includes("checkout_id=")) { window.history.replaceState({}, document.title, window.location.pathname); } if (window.location.search.includes("checkout_id=")) { window.history.replaceState({}, document.title, window.location.pathname); }
+          localStorage.setItem("hfdce_last_key", data.key);
+          if (window.location.search.includes("checkout_id=")) {
+            window.history.replaceState({}, document.title, window.location.pathname);
+          }
           renderQuickstart();
           statusEl.textContent = `Your ${data.tier.toUpperCase()} subscription is active! Copy and download your key below (shown once):`;
           box.style.display = "block";
           box.innerHTML = `<code>${data.key}</code><br/><button type="button" class="btn btn-primary" style="margin-top:10px;" onclick="downloadKeyBackup('${data.key}','${data.tier}')">Download Key (.txt)</button>`;
           return;
         }
+        if (resp.status >= 400 && data.error) {
+          statusEl.textContent = data.error;
+          return;
+        }
+        statusEl.textContent = `${data.message || "Confirming subscription settlement..."} (check ${attempt}/25)`;
       } catch (_) {}
       await new Promise(r => setTimeout(r, 2000));
     }
-    statusEl.textContent = "Payment received — finalizing key provisioning. Refresh this page in 5 seconds.";
+    statusEl.textContent = "Still awaiting Polar settlement — refresh this page in 5 seconds.";
   }
 
   window.addEventListener("DOMContentLoaded", () => {
