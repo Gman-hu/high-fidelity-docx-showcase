@@ -139,3 +139,16 @@ Every Sandbox key unlocks **100% of our AST compilation moats** so you can verif
 | **Scale** | **$49 / mo** | **10,000 docs / mo** | Everything in Startup + **5-minute ephemeral S3 pre-signed URLs** (>4.5 MB reports), custom `docProps/core.xml` metadata tags, and priority support. |
 
 **[Mint Your Instant Sandbox Key or Upgrade ->](https://gman-hu.github.io/high-fidelity-docx-showcase/)**
+
+---
+
+## Official n8n Community Node & Cloneable Workflows
+
+Install **`n8n-nodes-high-fidelity-docx`** directly in self-hosted n8n (**Settings -> Community Nodes**) or attach it as an **AI Agent Tool** (`usableAsTool: true`):
+
+* **npm Package (Sigstore Provenance Verified):** https://www.npmjs.com/package/n8n-nodes-high-fidelity-docx
+* **Connector Source & Screenshots:** https://github.com/Gman-hu/n8n-nodes-high-fidelity-docx
+* **Cloneable Workflow JSONs (n8n Cloud & Native Editions):**
+  1. [Monday Competitor Brief (.docx)](./docs/workflows/01_monday_competitor_brief_docx.json) | [Native Node Edition](./docs/workflows/01_monday_competitor_brief_native.json)
+  2. [Client Intake Form to Mutual NDA (.docx)](./docs/workflows/02_client_intake_nda_risk_docx.json) | [Native Node Edition](./docs/workflows/02_client_intake_nda_risk_native.json)
+  3. [9-Column Financial Audit & Mermaid (.docx)](./docs/workflows/03_financial_audit_mermaid_ledger_docx.json) | [Native Node Edition](./docs/workflows/03_financial_audit_mermaid_ledger_native.json)

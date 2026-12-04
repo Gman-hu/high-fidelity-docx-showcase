@@ -157,7 +157,62 @@
     </div>
   </section>
 
-  <section id="pricing">
+    <!-- n8n Community Node & Cloneable Workflow Templates -->
+  <section id="n8n-integrations" style="max-width:1120px;margin:3.5rem auto;padding:2.25rem 1.5rem;background:#0f172a;border:1px solid #1e293b;border-radius:16px;color:#f8fafc;font-family:system-ui,-apple-system,sans-serif;">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.25rem;">
+      <div>
+        <span style="display:inline-block;padding:0.25rem 0.75rem;border-radius:999px;background:rgba(16,185,129,0.14);color:#34d399;font-size:0.78rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;">Official n8n Integration · v0.1.0 Live on npm</span>
+        <h2 style="margin:0.6rem 0 0.35rem;font-size:1.65rem;color:#ffffff;">Drop Into n8n Workflows &amp; AI Agents in 30 Seconds</h2>
+        <p style="margin:0;color:#94a3b8;font-size:0.98rem;max-width:720px;">Install our zero-dependency community node (with <code style="color:#34d399;">usableAsTool: true</code> for AI Agents) or import a verified, zero-install Cloud workflow JSON directly via <strong>Menu &rarr; Import from File</strong>.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+        <a href="https://www.npmjs.com/package/n8n-nodes-high-fidelity-docx" target="_blank" rel="noopener" style="padding:0.6rem 1rem;border-radius:8px;background:#10b981;color:#052e16;font-weight:700;font-size:0.9rem;text-decoration:none;">View on npm &rarr;</a>
+        <a href="https://github.com/Gman-hu/n8n-nodes-high-fidelity-docx" target="_blank" rel="noopener" style="padding:0.6rem 1rem;border-radius:8px;background:#1e293b;border:1px solid #334155;color:#f8fafc;font-weight:600;font-size:0.9rem;text-decoration:none;">GitHub Repo</a>
+      </div>
+    </div>
+
+    <div style="background:#020617;border:1px solid #1e293b;border-radius:10px;padding:0.85rem 1.1rem;margin-bottom:1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+      <div style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:0.9rem;color:#e2e8f0;">
+        <span style="color:#64748b;"># n8n Settings &rarr; Community Nodes &rarr; Install:</span>
+        <strong style="color:#34d399;margin-left:0.5rem;">n8n-nodes-high-fidelity-docx</strong>
+      </div>
+      <span style="font-size:0.8rem;color:#94a3b8;">MIT License &middot; 0 Dependencies &middot; Sigstore SLSA Provenance</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1rem;">
+      <div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:1.2rem;">
+        <div style="font-size:0.75rem;color:#34d399;font-weight:700;text-transform:uppercase;margin-bottom:0.35rem;">Template #1 &middot; Agency &amp; Market Ops</div>
+        <h3 style="margin:0 0 0.45rem;font-size:1.05rem;color:#ffffff;">Monday 6 AM Competitor Brief (.docx)</h3>
+        <p style="margin:0 0 1rem;font-size:0.88rem;color:#cbd5e1;line-height:1.45;">Scheduled RSS signal scoring, priority matrix, and OMML decay equation compiled into an Executive Brief Word file.</p>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <a href="./workflows/01_monday_competitor_brief_docx.json" download style="padding:0.42rem 0.75rem;border-radius:6px;background:#0f172a;border:1px solid #34d399;color:#34d399;font-size:0.82rem;font-weight:600;text-decoration:none;">Cloud JSON</a>
+          <a href="./workflows/01_monday_competitor_brief_native.json" download style="padding:0.42rem 0.75rem;border-radius:6px;background:#0f172a;border:1px solid #475569;color:#cbd5e1;font-size:0.82rem;text-decoration:none;">Native Node JSON</a>
+        </div>
+      </div>
+
+      <div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:1.2rem;">
+        <div style="font-size:0.75rem;color:#34d399;font-weight:700;text-transform:uppercase;margin-bottom:0.35rem;">Template #2 &middot; Legal &amp; RevOps</div>
+        <h3 style="margin:0 0 0.45rem;font-size:1.05rem;color:#ffffff;">Client Intake Form to Mutual NDA (.docx)</h3>
+        <p style="margin:0 0 1rem;font-size:0.88rem;color:#cbd5e1;line-height:1.45;">Hosted n8n Form validating ACV thresholds, computing super-cap formulas, and injecting Dublin Core metadata tags.</p>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <a href="./workflows/02_client_intake_nda_risk_docx.json" download style="padding:0.42rem 0.75rem;border-radius:6px;background:#0f172a;border:1px solid #34d399;color:#34d399;font-size:0.82rem;font-weight:600;text-decoration:none;">Cloud JSON</a>
+          <a href="./workflows/02_client_intake_nda_risk_native.json" download style="padding:0.42rem 0.75rem;border-radius:6px;background:#0f172a;border:1px solid #475569;color:#cbd5e1;font-size:0.82rem;text-decoration:none;">Native Node JSON</a>
+        </div>
+      </div>
+
+      <div style="background:#1e293b;border:1px solid #334155;border-radius:12px;padding:1.2rem;">
+        <div style="font-size:0.75rem;color:#34d399;font-weight:700;text-transform:uppercase;margin-bottom:0.35rem;">Template #3 &middot; FinOps &amp; Data Eng</div>
+        <h3 style="margin:0 0 0.45rem;font-size:1.05rem;color:#ffffff;">9-Column Financial Audit &amp; Mermaid (.docx)</h3>
+        <p style="margin:0 0 1rem;font-size:0.88rem;color:#cbd5e1;line-height:1.45;">Multi-region GAAP ledger with Auto-Landscape scaling, Mermaid cash-flow diagram, and hybrid S3/Base64 routing.</p>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+          <a href="./workflows/03_financial_audit_mermaid_ledger_docx.json" download style="padding:0.42rem 0.75rem;border-radius:6px;background:#0f172a;border:1px solid #34d399;color:#34d399;font-size:0.82rem;font-weight:600;text-decoration:none;">Cloud JSON</a>
+          <a href="./workflows/03_financial_audit_mermaid_ledger_native.json" download style="padding:0.42rem 0.75rem;border-radius:6px;background:#0f172a;border:1px solid #475569;color:#cbd5e1;font-size:0.82rem;text-decoration:none;">Native Node JSON</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section id="pricing">
     <h2>Instant Self-Serve API Keys ("Game Demo" Tiers)</h2>
     <p class="sub">Test 100% of our high-fidelity moats free on Sandbox. Upgrade anytime to strip the footer watermark for client production.</p>
     <div class="pricing-grid">
