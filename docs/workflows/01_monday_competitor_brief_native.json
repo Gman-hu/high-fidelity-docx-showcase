@@ -1,0 +1,308 @@
+{
+  "name": "Monday Competitor Intelligence Brief to Branded Word (.docx) [Native Node]",
+  "nodes": [
+    {
+      "id": "st-ov-1",
+      "name": "Sticky Note - Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -620,
+        80
+      ],
+      "parameters": {
+        "content": "## Monday Competitor Brief to Branded Word (.docx)\n**Edition:** Native Community Node (`n8n-nodes-high-fidelity-docx@0.1.0`, self-hosted / verified node)\n\n### Setup Steps\n1. Install `n8n-nodes-high-fidelity-docx` (https://www.npmjs.com/package/n8n-nodes-high-fidelity-docx).\n2. Mint a free Sandbox key (100 docs/mo) at https://gman-hu.github.io/high-fidelity-docx-showcase/#pricing.\n3. Add **High-Fidelity Document Compiler API** credentials on **Compile Corporate DOCX**.\n4. Adjust `competitor_rss_url` in **Configure Brief Settings** and click **Test workflow**.",
+        "width": 480,
+        "height": 380,
+        "color": 4
+      }
+    },
+    {
+      "id": "st-sec-1a",
+      "name": "Sticky Note - Ingest",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        60
+      ],
+      "parameters": {
+        "content": "### 1. Schedule & Fetch\nTriggers every Monday at 06:00, loads editable feed parameters, and fetches live market signals via RSS.",
+        "width": 460,
+        "height": 130,
+        "color": 7
+      }
+    },
+    {
+      "id": "st-sec-1b",
+      "name": "Sticky Note - Validate",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        440,
+        60
+      ],
+      "parameters": {
+        "content": "### 2. Score & Validate\nRanks top signals, builds a Markdown matrix with OMML LaTeX equations, and halts cleanly if feed items are empty.",
+        "width": 460,
+        "height": 130,
+        "color": 7
+      }
+    },
+    {
+      "id": "st-crit-1",
+      "name": "Sticky Note - Critical Auth",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        960,
+        60
+      ],
+      "parameters": {
+        "content": "### Critical: API Credential\nConfigure Bearer authentication before running. Empty `report_title` or empty RSS responses trigger **Halt on Empty Brief** by design.",
+        "width": 480,
+        "height": 130,
+        "color": 3
+      }
+    },
+    {
+      "id": "trig-1",
+      "name": "Every Monday at 06:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -60,
+        240
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 6,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "set-1",
+      "name": "Configure Brief Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        180,
+        240
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "report_title",
+              "value": "Weekly Competitor & Market Signal Brief",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "competitor_rss_url",
+              "value": "https://hnrss.org/frontpage?count=6",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "template_preset",
+              "value": "executive_brief",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "metadata_tags_csv",
+              "value": "Executive-Brief, Market-Intel, Automated",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "rss-1",
+      "name": "Fetch Market Signals (RSS)",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        240
+      ],
+      "parameters": {
+        "url": "={{ $json.competitor_rss_url }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "code-1",
+      "name": "Build Executive Markdown & KPI Matrix",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        240
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const cfg = $('Configure Brief Settings').first().json;\nconst rawItems = $input.all().map((i) => i.json).filter((r) => r && r.title);\nconst title = String(cfg.report_title || '').trim();\nif (!title || rawItems.length === 0) {\n  return [{ json: { valid_payload: false, validation_error: !title ? 'Missing report_title in Configure Brief Settings.' : 'RSS feed returned zero valid signal items.' } }];\n}\nconst top = rawItems.slice(0, 6);\nconst rows = top.map((item, idx) => {\n  const cleanTitle = String(item.title || '').replace(/\\|/g, '-').trim();\n  const pub = String(item.isoDate || item.pubDate || 'Recent').slice(0, 10);\n  const weight = (100 - idx * 11).toFixed(1) + '%';\n  return `| #${idx + 1} | ${cleanTitle} | ${pub} | ${weight} |`;\n}).join('\\n');\nconst md = [\n  `# ${title}`,\n  '',\n  '## 1.0 Signal Velocity & Priority Matrix',\n  'Each captured market event is weighted using time-decayed signal density:',\n  '',\n  '$$S_k = \\\\frac{W_0}{1 + \\\\lambda \\\\Delta t_k}$$',\n  '',\n  '| Rank | Captured Market Headline | Date | Priority Index |',\n  '|---|---|---|---|',\n  rows,\n  '',\n  '## 2.0 Recommended Partner Actions',\n  '- **Product Positioning:** Audit top-ranked launches against current enterprise roadmap commitments.',\n  '- **Field Enablement:** Circulate updated battlecards before Monday standup.'\n].join('\\n');\nconst tagsCsv = String(cfg.metadata_tags_csv || 'Executive-Brief');\nreturn [{ json: {\n  valid_payload: true,\n  markdown_payload: md,\n  template_preset: String(cfg.template_preset || 'executive_brief'),\n  metadata_tags_csv: tagsCsv,\n  metadata_tags_array: tagsCsv.split(',').map((s) => s.trim()).filter(Boolean)\n} }];"
+      }
+    },
+    {
+      "id": "if-1",
+      "name": "Validate Brief Payload",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        940,
+        240
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.valid_payload }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "err-1",
+      "name": "Halt on Empty Brief",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        400
+      ],
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "={{ $json.validation_error }}"
+      }
+    },
+    {
+      "id": "compile-native",
+      "name": "Compile Corporate DOCX",
+      "type": "n8n-nodes-high-fidelity-docx.highFidelityDocx",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        220
+      ],
+      "parameters": {
+        "resource": "document",
+        "operation": "compile",
+        "markdownPayload": "={{ $json.markdown_payload }}",
+        "templateSource": "preset",
+        "templatePreset": "executive_brief",
+        "outputBinaryPropertyName": "data",
+        "additionalFields": {
+          "deliveryMode": "auto",
+          "metadataTags": "={{ $json.metadata_tags_csv }}",
+          "visualHealingMode": "governed_placeholder"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every Monday at 06:00": {
+      "main": [
+        [
+          {
+            "node": "Configure Brief Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure Brief Settings": {
+      "main": [
+        [
+          {
+            "node": "Fetch Market Signals (RSS)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Market Signals (RSS)": {
+      "main": [
+        [
+          {
+            "node": "Build Executive Markdown & KPI Matrix",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Executive Markdown & KPI Matrix": {
+      "main": [
+        [
+          {
+            "node": "Validate Brief Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Brief Payload": {
+      "main": [
+        [
+          {
+            "node": "Compile Corporate DOCX",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Halt on Empty Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

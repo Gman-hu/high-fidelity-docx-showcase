@@ -1,0 +1,391 @@
+{
+  "name": "Automated Financial Audit Ledger & Mermaid Diagram to Executive Word (.docx)",
+  "nodes": [
+    {
+      "id": "st-ov-3",
+      "name": "Sticky Note - Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -620,
+        80
+      ],
+      "parameters": {
+        "content": "## Automated Financial Audit Ledger & Mermaid Diagram to Executive (.docx)\n**Audience:** FinOps, FP&A, and data engineering teams compiling wide financial ledgers and architecture diagrams into Word.\n\n### Setup Steps\n1. Mint an API key at https://gman-hu.github.io/high-fidelity-docx-showcase/#pricing.\n2. Configure **HTTP Header Auth** (`Authorization` = `Bearer YOUR_API_KEY`) on **Compile Audit DOCX via HFDCE**.\n3. Test error handling by renaming `revenue_usd` in **Load Regional Ledger Data**, then restore and run **Test workflow**.",
+        "width": 480,
+        "height": 390,
+        "color": 4
+      }
+    },
+    {
+      "id": "st-sec-3a",
+      "name": "Sticky Note - Ledger",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        60
+      ],
+      "parameters": {
+        "content": "### 1. Ledger & Schema Check\nLoads regional P&L rows, enforces strict column header and single-currency USD checks, and computes operating margins.",
+        "width": 460,
+        "height": 130,
+        "color": 7
+      }
+    },
+    {
+      "id": "st-sec-3b",
+      "name": "Sticky Note - Multimodal",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        440,
+        60
+      ],
+      "parameters": {
+        "content": "### 2. Landscape Grid & Mermaid\nSynthesizes a 9-column financial matrix, OMML margin equations, and a Mermaid cash-flow diagram for compilation.",
+        "width": 460,
+        "height": 130,
+        "color": 7
+      }
+    },
+    {
+      "id": "st-crit-3",
+      "name": "Sticky Note - S3 Hybrid",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        960,
+        60
+      ],
+      "parameters": {
+        "content": "### Critical: Schema & S3 Delivery\nMissing columns or mixed currencies halt at **Halt on Schema Mismatch**. Reports >4.5 MB route automatically via 5-minute S3 URLs.",
+        "width": 500,
+        "height": 130,
+        "color": 3
+      }
+    },
+    {
+      "id": "trig-3",
+      "name": "Run Quarterly Audit Pipeline",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -60,
+        240
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "set-3",
+      "name": "Configure Audit Parameters",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        180,
+        240
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d1",
+              "name": "fiscal_period",
+              "value": "Q4 FY2026",
+              "type": "string"
+            },
+            {
+              "id": "d2",
+              "name": "expected_currency",
+              "value": "USD",
+              "type": "string"
+            },
+            {
+              "id": "d3",
+              "name": "metadata_tags_csv",
+              "value": "Financial-Audit, Q4-FY26, Board-Pack",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "rows-3",
+      "name": "Load Regional Ledger Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        420,
+        240
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [\n  { json: { region: 'North America', bu: 'Enterprise Cloud', revenue_usd: 1420000, cogs_usd: 298000, opex_usd: 410000, headcount: 34, currency: 'USD', status: 'AUDITED' } },\n  { json: { region: 'EMEA', bu: 'Regulated FinTech', revenue_usd: 980000, cogs_usd: 215000, opex_usd: 305000, headcount: 26, currency: 'USD', status: 'AUDITED' } },\n  { json: { region: 'APAC', bu: 'Automation Partners', revenue_usd: 640000, cogs_usd: 144000, opex_usd: 195000, headcount: 18, currency: 'USD', status: 'RECONCILED' } },\n  { json: { region: 'MEA & Nairobi Hub', bu: 'Sovereign Ops', revenue_usd: 410000, cogs_usd: 82000, opex_usd: 118000, headcount: 12, currency: 'USD', status: 'AUDITED' } }\n];"
+      }
+    },
+    {
+      "id": "code-3",
+      "name": "Validate Schema & Build Multimodal Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        240
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const cfg = $('Configure Audit Parameters').first().json;\nconst rows = $input.all().map((r) => r.json);\nconst requiredCols = ['region', 'bu', 'revenue_usd', 'cogs_usd', 'opex_usd', 'headcount', 'currency', 'status'];\nif (rows.length === 0) {\n  return [{ json: { valid_payload: false, validation_error: 'Ledger input contains zero rows.' } }];\n}\nconst foundCols = Object.keys(rows[0] || {});\nconst missing = requiredCols.filter((c) => !foundCols.includes(c));\nif (missing.length > 0) {\n  return [{ json: { valid_payload: false, validation_error: `Missing required ledger column(s): ${missing.join(', ')}. Found headers: ${foundCols.join(', ')}` } }];\n}\nconst expectedCurr = String(cfg.expected_currency || 'USD').toUpperCase();\nconst badCurr = rows.find((r) => String(r.currency || '').toUpperCase() !== expectedCurr);\nif (badCurr) {\n  return [{ json: { valid_payload: false, validation_error: `Currency mismatch in ${badCurr.region}: expected ${expectedCurr}, got ${badCurr.currency}` } }];\n}\nlet totRev = 0, totCogs = 0, totOpex = 0, totHc = 0;\nconst tableLines = rows.map((r) => {\n  const rev = Number(r.revenue_usd), cogs = Number(r.cogs_usd), opex = Number(r.opex_usd), hc = Number(r.headcount);\n  const gp = rev - cogs;\n  const ebitda = gp - opex;\n  const om = ((ebitda / rev) * 100).toFixed(1) + '%';\n  totRev += rev; totCogs += cogs; totOpex += opex; totHc += hc;\n  return `| ${r.region} | ${r.bu} | $${rev.toLocaleString('en-US')} | $${cogs.toLocaleString('en-US')} | $${gp.toLocaleString('en-US')} | $${opex.toLocaleString('en-US')} | $${ebitda.toLocaleString('en-US')} | ${om} | ${r.status} |`;\n});\nconst totGp = totRev - totCogs;\nconst totEb = totGp - totOpex;\nconst totOm = ((totEb / totRev) * 100).toFixed(1) + '%';\ntableLines.push(`| **Consolidated Total** | **All Units (${totHc} FTE)** | **$${totRev.toLocaleString('en-US')}** | **$${totCogs.toLocaleString('en-US')}** | **$${totGp.toLocaleString('en-US')}** | **$${totOpex.toLocaleString('en-US')}** | **$${totEb.toLocaleString('en-US')}** | **${totOm}** | **CERTIFIED** |`);\nconst mermaidBlock = [\n  '```mermaid',\n  'flowchart LR',\n  `  REV[Gross Revenue: $${(totRev/1e6).toFixed(2)}M] --> GP[Gross Profit: $${(totGp/1e6).toFixed(2)}M]`,\n  `  REV --> COGS[Direct COGS: $${(totCogs/1e6).toFixed(2)}M]`,\n  `  GP --> EBITDA[Operating EBITDA: $${(totEb/1e6).toFixed(2)}M]`,\n  `  GP --> OPEX[Operating Spend: $${(totOpex/1e6).toFixed(2)}M]`,\n  '```'\n].join('\\n');\nconst md = [\n  `# Consolidated Executive Financial Audit — ${cfg.fiscal_period}`,\n  '',\n  '## 1.0 Operating Margin & Capital Efficiency Methodology',\n  'Regional operating contribution is audited under single-currency GAAP normalization:',\n  '',\n  '$$\\\\text{OM}_{i} = \\\\frac{R_{i} - C_{i} - E_{i}}{R_{i}} \\\\times 100\\\\%$$',\n  '',\n  '## 2.0 Nine-Column Regional Ledger (Auto-Landscape Matrix)',\n  '| Region | Business Unit | Revenue (USD) | COGS (USD) | Gross Profit | OpEx (USD) | EBITDA (USD) | Operating Margin | Audit State |',\n  '|---|---|---:|---:|---:|---:|---:|---:|---|',\n  ...tableLines,\n  '',\n  '## 3.0 Consolidated Cash-Flow Architecture',\n  mermaidBlock\n].join('\\n');\nconst tagsCsv = String(cfg.metadata_tags_csv || 'Financial-Audit');\nreturn [{ json: {\n  valid_payload: true,\n  markdown_payload: md,\n  template_preset: 'financial_executive_audit',\n  metadata_tags_csv: tagsCsv,\n  metadata_tags_array: tagsCsv.split(',').map((s) => s.trim()).filter(Boolean)\n} }];"
+      }
+    },
+    {
+      "id": "if-3",
+      "name": "Verify Ledger Schema Passed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        940,
+        240
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c3",
+              "leftValue": "={{ $json.valid_payload }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "err-3",
+      "name": "Halt on Schema Mismatch",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        420
+      ],
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "={{ $json.validation_error }}"
+      }
+    },
+    {
+      "id": "compile-http-3",
+      "name": "Compile Audit DOCX via HFDCE",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        220
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://ast-document-engine-api.onrender.com/v1/compile",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ markdown_payload: $json.markdown_payload, template_preset: 'financial_executive_audit', metadata_tags: $json.metadata_tags_array, delivery_mode: 'auto' }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "if-s3-3",
+      "name": "Route S3 URL vs Inline Base64",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        220
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cs3",
+              "leftValue": "={{ Boolean($json.presigned_url) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "dl-s3-3",
+      "name": "Download Oversized S3 DOCX",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1700,
+        140
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.presigned_url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "b64-3",
+      "name": "Convert Base64 to DOCX Binary",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1700,
+        300
+      ],
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "compiled_docx_base64",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "={{ $json.filename || 'Executive_Financial_Audit.docx' }}",
+          "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Run Quarterly Audit Pipeline": {
+      "main": [
+        [
+          {
+            "node": "Configure Audit Parameters",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure Audit Parameters": {
+      "main": [
+        [
+          {
+            "node": "Load Regional Ledger Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Load Regional Ledger Data": {
+      "main": [
+        [
+          {
+            "node": "Validate Schema & Build Multimodal Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Schema & Build Multimodal Payload": {
+      "main": [
+        [
+          {
+            "node": "Verify Ledger Schema Passed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Ledger Schema Passed": {
+      "main": [
+        [
+          {
+            "node": "Compile Audit DOCX via HFDCE",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Halt on Schema Mismatch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compile Audit DOCX via HFDCE": {
+      "main": [
+        [
+          {
+            "node": "Route S3 URL vs Inline Base64",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route S3 URL vs Inline Base64": {
+      "main": [
+        [
+          {
+            "node": "Download Oversized S3 DOCX",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Convert Base64 to DOCX Binary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

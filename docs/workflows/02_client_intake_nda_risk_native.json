@@ -1,0 +1,307 @@
+{
+  "name": "Client Intake Form to Governed Legal Risk & NDA Word (.docx) [Native Node]",
+  "nodes": [
+    {
+      "id": "st-ov-2",
+      "name": "Sticky Note - Overview",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -620,
+        80
+      ],
+      "parameters": {
+        "content": "## Client Intake Form to Governed Legal Risk & NDA (.docx)\n**Edition:** Native Community Node (`n8n-nodes-high-fidelity-docx@0.1.0`)\n\n### Setup Steps\n1. Install `n8n-nodes-high-fidelity-docx` (https://www.npmjs.com/package/n8n-nodes-high-fidelity-docx).\n2. Mint an API key at https://gman-hu.github.io/high-fidelity-docx-showcase/#pricing and attach credentials to **Compile Corporate DOCX**.\n3. Click **Test workflow** to open the live intake web form, submit counterparty details, and download the compiled legal `.docx`.",
+        "width": 480,
+        "height": 380,
+        "color": 4
+      }
+    },
+    {
+      "id": "st-sec-2a",
+      "name": "Sticky Note - Form",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        60
+      ],
+      "parameters": {
+        "content": "### 1. Intake & Policy Defaults\nCaptures client organization, jurisdiction, contract value, and scope via a hosted n8n Form and merges house policy limits.",
+        "width": 460,
+        "height": 130,
+        "color": 7
+      }
+    },
+    {
+      "id": "st-sec-2b",
+      "name": "Sticky Note - Clauses",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        440,
+        60
+      ],
+      "parameters": {
+        "content": "### 2. Risk Scoring & Validation\nValidates positive USD contract value, computes capped liability exposure, and drafts governed NDA clauses.",
+        "width": 460,
+        "height": 130,
+        "color": 7
+      }
+    },
+    {
+      "id": "st-crit-2",
+      "name": "Sticky Note - Legal Check",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        960,
+        60
+      ],
+      "parameters": {
+        "content": "### Critical: Validation & Watermark\nSubmitting `0` or negative contract values triggers **Reject Invalid Intake**. Use a Startup key ($19/mo) to remove Sandbox footers on external contracts.",
+        "width": 480,
+        "height": 130,
+        "color": 3
+      }
+    },
+    {
+      "id": "form-2",
+      "name": "Client NDA & Scope Intake Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        -60,
+        240
+      ],
+      "webhookId": "hfdce-legal-intake-v1",
+      "parameters": {
+        "formTitle": "Counterparty NDA & Technical Risk Intake",
+        "formDescription": "Generate a governed Microsoft Word (.docx) Mutual NDA & Risk Assessment.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Client Organization",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Counterparty Jurisdiction",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Delaware, USA"
+                  },
+                  {
+                    "option": "England & Wales"
+                  },
+                  {
+                    "option": "European Union (GDPR)"
+                  },
+                  {
+                    "option": "Republic of Kenya"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Annual Contract Value (USD)",
+              "fieldType": "number",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Technical Scope Summary",
+              "fieldType": "textarea",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "set-2",
+      "name": "Configure Legal Policy Defaults",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        200,
+        240
+      ],
+      "parameters": {
+        "mode": "manual",
+        "duplicateItem": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1",
+              "name": "max_liability_cap_usd",
+              "value": "1000000",
+              "type": "string"
+            },
+            {
+              "id": "b2",
+              "name": "confidentiality_term_years",
+              "value": "3",
+              "type": "string"
+            },
+            {
+              "id": "b3",
+              "name": "template_preset",
+              "value": "executive_brief",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "code-2",
+      "name": "Sanitize Intake & Draft Risk Clauses",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        240
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const form = $('Client NDA & Scope Intake Form').first().json;\nconst policy = $('Configure Legal Policy Defaults').first().json;\nconst org = String(form['Client Organization'] || '').trim();\nconst jur = String(form['Counterparty Jurisdiction'] || 'Delaware, USA').trim();\nconst acv = Number(form['Annual Contract Value (USD)']);\nconst scope = String(form['Technical Scope Summary'] || '').trim();\nif (!org || !Number.isFinite(acv) || acv <= 0 || scope.length < 10) {\n  return [{ json: {\n    valid_payload: false,\n    validation_error: 'Invalid intake: Client Organization, Annual Contract Value (> 0 USD), and Scope Summary (>= 10 chars) are required.'\n  } }];\n}\nconst maxCap = Number(policy.max_liability_cap_usd || 1000000);\nconst computedCap = Math.min(acv * 2, maxCap);\nconst riskTier = acv >= 100000 ? 'HIGH_SCRUTINY' : acv >= 25000 ? 'STANDARD_REVIEW' : 'FAST_TRACK';\nconst slugOrg = org.replace(/[^A-Za-z0-9_-]+/g, '-');\nconst tags = ['Mutual-NDA', riskTier, slugOrg];\nconst md = [\n  `# Mutual Confidentiality & Risk Schedule — ${org}`,\n  '',\n  '## 1.0 Counterparty Deal Telemetry',\n  '| Parameter | Governed Value | Policy Status |',\n  '|---|---|---|',\n  `| Counterparty | ${org} | Verified |`,\n  `| Governing Venue | ${jur} | Approved |`,\n  `| Annual Contract Value | $${acv.toLocaleString('en-US')} USD | ${riskTier} |`,\n  `| Super-Cap Ceiling | $${computedCap.toLocaleString('en-US')} USD | Enforced |`,\n  '',\n  '## 2.0 Liability Cap Formula',\n  'Aggregate liability under this schedule is bounded deterministically:',\n  '',\n  '$$L_{\\\\max} = \\\\min\\\\left(2 \\\\times \\\\text{ACV},\\\\; C_{\\\\text{policy}}\\\\right)$$',\n  '',\n  '## 3.0 Authorized Technical Scope & Confidentiality Obligations',\n  scope,\n  '',\n  '- **Survival Window:** Obligations remain binding for **' + String(policy.confidentiality_term_years || '3') + ' years** post-termination.'\n].join('\\n');\nreturn [{ json: {\n  valid_payload: true,\n  markdown_payload: md,\n  template_preset: String(policy.template_preset || 'executive_brief'),\n  metadata_tags_csv: tags.join(', '),\n  metadata_tags_array: tags\n} }];"
+      }
+    },
+    {
+      "id": "if-2",
+      "name": "Check Mandatory Legal Inputs",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        800,
+        240
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "c2",
+              "leftValue": "={{ $json.valid_payload }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "err-2",
+      "name": "Reject Invalid Intake",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1080,
+        400
+      ],
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "={{ $json.validation_error }}"
+      }
+    },
+    {
+      "id": "compile-native",
+      "name": "Compile Corporate DOCX",
+      "type": "n8n-nodes-high-fidelity-docx.highFidelityDocx",
+      "typeVersion": 1,
+      "position": [
+        1080,
+        220
+      ],
+      "parameters": {
+        "resource": "document",
+        "operation": "compile",
+        "markdownPayload": "={{ $json.markdown_payload }}",
+        "templateSource": "preset",
+        "templatePreset": "executive_brief",
+        "outputBinaryPropertyName": "data",
+        "additionalFields": {
+          "deliveryMode": "auto",
+          "metadataTags": "={{ $json.metadata_tags_csv }}",
+          "visualHealingMode": "governed_placeholder"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Client NDA & Scope Intake Form": {
+      "main": [
+        [
+          {
+            "node": "Configure Legal Policy Defaults",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Configure Legal Policy Defaults": {
+      "main": [
+        [
+          {
+            "node": "Sanitize Intake & Draft Risk Clauses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sanitize Intake & Draft Risk Clauses": {
+      "main": [
+        [
+          {
+            "node": "Check Mandatory Legal Inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Mandatory Legal Inputs": {
+      "main": [
+        [
+          {
+            "node": "Compile Corporate DOCX",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reject Invalid Intake",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
