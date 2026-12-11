@@ -1,85 +1,91 @@
 {
-  "name": "Monday Competitor Intelligence Brief to Branded Word (.docx) [Native Node]",
+  "name": "Generate weekly AI competitor briefs from multi-RSS to Word (.docx), Drive & Gmail",
   "nodes": [
     {
-      "id": "st-ov-1",
-      "name": "Sticky Note - Overview",
+      "parameters": {
+        "content": "### How it works\nThis workflow automates weekly competitive intelligence for product strategy, consulting, and agency teams. Every Monday at 6:00 AM, it reads multiple competitor RSS and Atom feeds configured in **Configure Competitor Brief Settings**, filters entries to a rolling 7-day window, and suppresses duplicate URLs across feeds and prior scheduled runs. If no net-new signals exist, it sends a lightweight Gmail heartbeat notice. Otherwise, an **AI Agent** powered by **Google Gemini** synthesizes the signals into an executive Markdown brief containing a 6-column threat matrix, a LaTeX threat-velocity equation, and a Mermaid positioning diagram, compiles it into a native Microsoft Word (`.docx`) file via the **High-Fidelity Document Compilation Engine (HFDCE)**, archives the `.docx` in **Google Drive**, and emails it via **Gmail**.\n\n### Setup\n1. Mint a free Sandbox API key (100 docs/month, no credit card) at https://gman-hu.github.io/high-fidelity-docx-showcase/#pricing and connect an **HTTP Header Auth** credential (`Name`: `Authorization`, `Value`: `Bearer <YOUR_KEY>`) on **Compile Corporate DOCX via HFDCE**.\n2. Connect your **Google Gemini (Google AI)**, **Google Drive OAuth2**, and **Gmail OAuth2** credentials.\n3. Update `recipient_email` and `competitor_feeds` inside **Configure Competitor Brief Settings**.\n\n### Customization\nAdjust `template_preset` (`executive_brief`, `financial_executive_audit`, `technical_rfc_runbook`, or `academic_journal`), tune `lookback_days` (set `0` to test the empty-week branch), or pick a specific Google Drive folder. Note: workflow static deduplication persists across scheduled runs, while manual editor runs execute fresh for repeatable testing.",
+        "height": 700,
+        "width": 480
+      },
+      "id": "b1020001-0001-4000-8000-000000000101",
+      "name": "Workflow Overview & Setup Guide",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -620,
+        -560,
+        60
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 1. Ingest & Deduplicate Feeds\nSplits the configured competitor feed list, reads live RSS and Atom entries with fault tolerance, filters to the rolling lookback window, and suppresses duplicate article URLs.",
+        "height": 430,
+        "width": 1140,
+        "color": 7
+      },
+      "id": "b1020001-0001-4000-8000-000000000102",
+      "name": "Section 1 - Ingestion & Deduplication",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        170
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 2. AI Synthesis & DOCX Compilation\nGoogle Gemini synthesizes net-new signals into prose, a 6-column matrix, LaTeX math, and Mermaid syntax before HFDCE compiles an editable Word (.docx) binary in RAM.",
+        "height": 540,
+        "width": 1040,
+        "color": 7
+      },
+      "id": "b1020001-0001-4000-8000-000000000103",
+      "name": "Section 2 - AI Synthesis & DOCX Compilation",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1140,
         80
-      ],
-      "parameters": {
-        "content": "## Monday Competitor Brief to Branded Word (.docx)\n**Edition:** Native Community Node (`n8n-nodes-high-fidelity-docx@0.1.0`, self-hosted / verified node)\n\n### Setup Steps\n1. Install `n8n-nodes-high-fidelity-docx` (https://www.npmjs.com/package/n8n-nodes-high-fidelity-docx).\n2. Mint a free Sandbox key (100 docs/mo) at https://gman-hu.github.io/high-fidelity-docx-showcase/#pricing.\n3. Add **High-Fidelity Document Compiler API** credentials on **Compile Corporate DOCX**.\n4. Adjust `competitor_rss_url` in **Configure Brief Settings** and click **Test workflow**.",
-        "width": 480,
-        "height": 380,
-        "color": 4
-      }
+      ]
     },
     {
-      "id": "st-sec-1a",
-      "name": "Sticky Note - Ingest",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -80,
-        60
-      ],
       "parameters": {
-        "content": "### 1. Schedule & Fetch\nTriggers every Monday at 06:00, loads editable feed parameters, and fetches live market signals via RSS.",
-        "width": 460,
-        "height": 130,
+        "content": "## 3. Multi-App Delivery & Empty-Week Guard\nArchives the compiled .docx to Google Drive and emails stakeholders via Gmail in parallel, or sends a quiet-week heartbeat email when zero new signals arrive.",
+        "height": 680,
+        "width": 620,
         "color": 7
-      }
-    },
-    {
-      "id": "st-sec-1b",
-      "name": "Sticky Note - Validate",
+      },
+      "id": "b1020001-0001-4000-8000-000000000104",
+      "name": "Section 3 - Archive, Delivery & Heartbeat",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        440,
+        2220,
         60
-      ],
-      "parameters": {
-        "content": "### 2. Score & Validate\nRanks top signals, builds a Markdown matrix with OMML LaTeX equations, and halts cleanly if feed items are empty.",
-        "width": 460,
-        "height": 130,
-        "color": 7
-      }
+      ]
     },
     {
-      "id": "st-crit-1",
-      "name": "Sticky Note - Critical Auth",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        960,
-        60
-      ],
       "parameters": {
-        "content": "### Critical: API Credential\nConfigure Bearer authentication before running. Empty `report_title` or empty RSS responses trigger **Halt on Empty Brief** by design.",
-        "width": 480,
-        "height": 130,
+        "content": "## Required Before Running\nReplace `team@example.com` in **Configure Competitor Brief Settings** (`recipient_email`) with your real inbox before testing or activating.",
+        "height": 160,
+        "width": 360,
         "color": 3
-      }
+      },
+      "id": "b1020001-0001-4000-8000-000000000105",
+      "name": "Critical Setup - Update Recipient Email",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        140,
+        -20
+      ]
     },
     {
-      "id": "trig-1",
-      "name": "Every Monday at 06:00",
-      "type": "n8n-nodes-base.scheduleTrigger",
-      "typeVersion": 1.2,
-      "position": [
-        -60,
-        240
-      ],
       "parameters": {
         "rule": {
           "interval": [
             {
               "field": "weeks",
-              "weeksInterval": 1,
               "triggerAtDay": [
                 1
               ],
@@ -88,88 +94,124 @@
             }
           ]
         }
-      }
+      },
+      "id": "b1020001-0001-4000-8000-000000000001",
+      "name": "Schedule Weekly Monday Run",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        320
+      ]
     },
     {
-      "id": "set-1",
-      "name": "Configure Brief Settings",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        180,
-        240
-      ],
       "parameters": {
-        "mode": "manual",
-        "duplicateItem": false,
         "assignments": {
           "assignments": [
             {
-              "id": "a1",
+              "id": "cfg-1",
               "name": "report_title",
-              "value": "Weekly Competitor & Market Signal Brief",
+              "value": "Weekly AI & Cloud Competitor Intelligence Brief",
               "type": "string"
             },
             {
-              "id": "a2",
-              "name": "competitor_rss_url",
-              "value": "https://hnrss.org/frontpage?count=6",
+              "id": "cfg-2",
+              "name": "recipient_email",
+              "value": "team@example.com",
               "type": "string"
             },
             {
-              "id": "a3",
+              "id": "cfg-3",
+              "name": "industry_focus",
+              "value": "Enterprise AI Automation, Document Infrastructure & Developer Tools",
+              "type": "string"
+            },
+            {
+              "id": "cfg-4",
               "name": "template_preset",
               "value": "executive_brief",
               "type": "string"
             },
             {
-              "id": "a4",
-              "name": "metadata_tags_csv",
-              "value": "Executive-Brief, Market-Intel, Automated",
-              "type": "string"
+              "id": "cfg-5",
+              "name": "lookback_days",
+              "value": 7,
+              "type": "number"
+            },
+            {
+              "id": "cfg-6",
+              "name": "max_signals_total",
+              "value": 12,
+              "type": "number"
+            },
+            {
+              "id": "cfg-7",
+              "name": "enable_deduplication",
+              "value": true,
+              "type": "boolean"
+            },
+            {
+              "id": "cfg-8",
+              "name": "competitor_feeds",
+              "value": "[{\"competitor\":\"Hugging Face AI Releases\",\"feed_url\":\"https://huggingface.co/blog/feed.xml\"},{\"competitor\":\"GitHub Platform Changelog\",\"feed_url\":\"https://github.blog/changelog/feed/\"},{\"competitor\":\"Hacker News Engineering\",\"feed_url\":\"https://hnrss.org/frontpage\"}]",
+              "type": "array"
             }
           ]
         },
         "options": {}
-      }
+      },
+      "id": "b1020001-0001-4000-8000-000000000002",
+      "name": "Configure Competitor Brief Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        320
+      ]
     },
     {
-      "id": "rss-1",
-      "name": "Fetch Market Signals (RSS)",
+      "parameters": {
+        "fieldToSplitOut": "competitor_feeds",
+        "options": {}
+      },
+      "id": "b1020001-0001-4000-8000-000000000003",
+      "name": "Split Out Competitor Feeds",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        450,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.feed_url || $json.competitor_feeds?.feed_url }}",
+        "options": {}
+      },
+      "id": "b1020001-0001-4000-8000-000000000004",
+      "name": "Read Competitor RSS Feeds",
       "type": "n8n-nodes-base.rssFeedRead",
       "typeVersion": 1.1,
+      "onError": "continueRegularOutput",
       "position": [
-        440,
-        240
-      ],
-      "parameters": {
-        "url": "={{ $json.competitor_rss_url }}",
-        "options": {}
-      }
+        680,
+        320
+      ]
     },
     {
-      "id": "code-1",
-      "name": "Build Executive Markdown & KPI Matrix",
+      "parameters": {
+        "jsCode": "const cfg = $('Configure Competitor Brief Settings').first().json;\nconst reportTitle = String(cfg.report_title ?? '').trim();\nconst recipientEmail = String(cfg.recipient_email ?? '').trim();\n\nif (!reportTitle) {\n  throw new Error('Missing report_title in Configure Competitor Brief Settings.');\n}\nif (!recipientEmail) {\n  throw new Error('Missing recipient_email in Configure Competitor Brief Settings.');\n}\n\nconst lookbackDays = Number(cfg.lookback_days ?? 7);\nconst maxSignals = Math.max(1, Math.min(25, Number(cfg.max_signals_total ?? 12)));\nconst enableDedup = Boolean(cfg.enable_deduplication ?? true);\nconst nowMs = Date.now();\nconst cutoffMs = nowMs - lookbackDays * 86400000;\n\nconst staticData = $getWorkflowStaticData('global');\nif (!Array.isArray(staticData.seenSignalUrls)) {\n  staticData.seenSignalUrls = [];\n}\nconst priorSeen = new Set(enableDedup ? staticData.seenSignalUrls : []);\nconst runSeen = new Set();\n\nconst stripHtml = (raw) =>\n  String(raw ?? '')\n    .replace(/<[^>]*>/g, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim();\n\nconst freshSignals = [];\nlet duplicatesSkipped = 0;\n\nfor (const item of $input.all()) {\n  const d = item.json ?? {};\n  const rawLink = d.link ? d.link : (d.guid ? d.guid : (d.url ? d.url : ''));\n  const link = String(rawLink).trim();\n  const title = stripHtml(d.title);\n  if (!title) continue;\n  if (!link) continue;\n  if (!/^https?:\\/\\//i.test(link)) continue;\n  if (lookbackDays <= 0) continue;\n\n  const rawDate = d.isoDate ? d.isoDate : (d.pubDate ? d.pubDate : (d.published ? d.published : d.date));\n  const parsedMs = rawDate ? Date.parse(String(rawDate)) : nowMs;\n  const itemMs = Number.isNaN(parsedMs) ? nowMs : parsedMs;\n  if (itemMs < cutoffMs) continue;\n\n  const canonicalUrl = link.split('#')[0].trim();\n  if (runSeen.has(canonicalUrl) || priorSeen.has(canonicalUrl)) {\n    duplicatesSkipped += 1;\n    continue;\n  }\n  runSeen.add(canonicalUrl);\n\n  let sourceDomain = 'competitor-feed';\n  try {\n    sourceDomain = new URL(canonicalUrl).hostname.replace(/^www\\./, '');\n  } catch (_) {}\n\n  const rawBody = d.contentSnippet ? d.contentSnippet : (d.summary ? d.summary : (d.content ? d.content : ''));\n  const snippet = stripHtml(rawBody).slice(0, 280);\n  freshSignals.push({\n    title,\n    url: canonicalUrl,\n    source: sourceDomain,\n    published_date: new Date(itemMs).toISOString().slice(0, 10),\n    published_ms: itemMs,\n    summary: snippet ? snippet : 'Headline signal captured from RSS feed.'\n  });\n}\n\nfreshSignals.sort((a, b) => b.published_ms - a.published_ms);\nconst selectedSignals = freshSignals.slice(0, maxSignals);\n\nif (enableDedup && selectedSignals.length > 0) {\n  const merged = [...staticData.seenSignalUrls, ...selectedSignals.map((s) => s.url)];\n  staticData.seenSignalUrls = Array.from(new Set(merged)).slice(-300);\n}\n\nconst digestLines = selectedSignals.map(\n  (s, idx) => (idx + 1) + '. [' + s.published_date + '] (' + s.source + ') ' + s.title + '\\n   URL: ' + s.url + '\\n   Brief: ' + s.summary\n);\n\nconst reportDate = new Date(nowMs).toISOString().slice(0, 10);\n\nreturn [\n  {\n    json: {\n      has_new_signals: selectedSignals.length > 0,\n      signal_count: selectedSignals.length,\n      duplicates_skipped: duplicatesSkipped,\n      lookback_days: lookbackDays,\n      report_title: reportTitle,\n      report_date: reportDate,\n      recipient_email: recipientEmail,\n      industry_focus: String(cfg.industry_focus ?? 'Enterprise AI & Cloud Infrastructure'),\n      template_preset: String(cfg.template_preset ?? 'executive_brief'),\n      signals_digest_text: digestLines.join('\\n\\n')\n    }\n  }\n];"
+      },
+      "id": "b1020001-0001-4000-8000-000000000005",
+      "name": "Deduplicate & Filter 7-Day Signals",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        680,
-        240
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "jsCode": "const cfg = $('Configure Brief Settings').first().json;\nconst rawItems = $input.all().map((i) => i.json).filter((r) => r && r.title);\nconst title = String(cfg.report_title || '').trim();\nif (!title || rawItems.length === 0) {\n  return [{ json: { valid_payload: false, validation_error: !title ? 'Missing report_title in Configure Brief Settings.' : 'RSS feed returned zero valid signal items.' } }];\n}\nconst top = rawItems.slice(0, 6);\nconst rows = top.map((item, idx) => {\n  const cleanTitle = String(item.title || '').replace(/\\|/g, '-').trim();\n  const pub = String(item.isoDate || item.pubDate || 'Recent').slice(0, 10);\n  const weight = (100 - idx * 11).toFixed(1) + '%';\n  return `| #${idx + 1} | ${cleanTitle} | ${pub} | ${weight} |`;\n}).join('\\n');\nconst md = [\n  `# ${title}`,\n  '',\n  '## 1.0 Signal Velocity & Priority Matrix',\n  'Each captured market event is weighted using time-decayed signal density:',\n  '',\n  '$$S_k = \\\\frac{W_0}{1 + \\\\lambda \\\\Delta t_k}$$',\n  '',\n  '| Rank | Captured Market Headline | Date | Priority Index |',\n  '|---|---|---|---|',\n  rows,\n  '',\n  '## 2.0 Recommended Partner Actions',\n  '- **Product Positioning:** Audit top-ranked launches against current enterprise roadmap commitments.',\n  '- **Field Enablement:** Circulate updated battlecards before Monday standup.'\n].join('\\n');\nconst tagsCsv = String(cfg.metadata_tags_csv || 'Executive-Brief');\nreturn [{ json: {\n  valid_payload: true,\n  markdown_payload: md,\n  template_preset: String(cfg.template_preset || 'executive_brief'),\n  metadata_tags_csv: tagsCsv,\n  metadata_tags_array: tagsCsv.split(',').map((s) => s.trim()).filter(Boolean)\n} }];"
-      }
+        910,
+        320
+      ]
     },
     {
-      "id": "if-1",
-      "name": "Validate Brief Payload",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        940,
-        240
-      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -180,48 +222,112 @@
           },
           "conditions": [
             {
-              "id": "c1",
-              "leftValue": "={{ $json.valid_payload }}",
-              "rightValue": true,
+              "id": "cond-signals-gt-zero",
+              "leftValue": "={{ $json.signal_count }}",
+              "rightValue": 0,
               "operator": {
-                "type": "boolean",
-                "operation": "true",
-                "singleValue": true
+                "type": "number",
+                "operation": "gt"
               }
             }
           ],
           "combinator": "and"
         },
         "options": {}
-      }
+      },
+      "id": "b1020001-0001-4000-8000-000000000006",
+      "name": "Check for New Competitor Signals",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1180,
+        320
+      ]
     },
     {
-      "id": "err-1",
-      "name": "Halt on Empty Brief",
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ 'Compile the ' + $json.report_title + ' for ' + $json.report_date + ' (Industry Focus: ' + $json.industry_focus + '). Net-new signals (' + $json.signal_count + ' items across the last ' + $json.lookback_days + ' days):\\n\\n' + $json.signals_digest_text }}",
+        "options": {
+          "systemMessage": "You are a Principal Competitive Intelligence Architect producing a boardroom-ready Microsoft Word (.docx) executive brief compiled by the High-Fidelity Document Compilation Engine (HFDCE).\n\nReturn ONLY clean Markdown (no surrounding ```markdown wrapper fence) adhering strictly to this 5-part structure:\n1. Primary Title & Executive Summary: Start with a single `# <Report Title>` H1 heading, a metadata callout blockquote (`> **Coverage Window:** ...`), and 3 concise executive takeaways grounded strictly in the provided signals.\n2. Competitive Signal & Threat Matrix: Include a 6-column Markdown table (`| Source | Competitor / Product | Signal Summary | Strategic Category | Threat Score (1-10) | Recommended Counter-Move |`) covering the highest-impact items.\n3. Quantitative Threat-Velocity Model: Include a brief explanation and one standalone display LaTeX equation enclosed in `$$ ... $$` defining the weekly Competitive Signal Velocity Index, for example:\n$$S_k = \\frac{1}{N} \\sum_{i=1}^{N} w_i \\cdot \\ln\\left(1 + \\Delta V_{i,k}\\right)$$\n4. Strategic Positioning Diagram: Include one valid ```mermaid``` flowchart (`flowchart LR`) mapping observed competitor moves to defensive and offensive product priorities (use simple alphanumeric node IDs like `A[Signal Cluster] --> B[Product Response]`).\n5. Immediate Action Checklist: Close with 3 concrete Monday owner action items. Do not invent fake URLs or unverified facts outside the supplied signal digest."
+        }
+      },
+      "id": "b1020001-0001-4000-8000-000000000007",
+      "name": "Synthesize Executive Brief with AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        1420,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "b1020001-0001-4000-8000-000000000008",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-valid-markdown",
+              "leftValue": "={{ String($json.output || '').trim().length }}",
+              "rightValue": 120,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b1020001-0001-4000-8000-000000000009",
+      "name": "Validate AI Markdown Brief",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1740,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "errorMessage": "AI Agent returned empty or truncated Markdown output; halting before DOCX compilation."
+      },
+      "id": "b1020001-0001-4000-8000-000000000010",
+      "name": "Halt on Invalid AI Output",
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        1200,
-        400
-      ],
-      "parameters": {
-        "errorType": "errorMessage",
-        "errorMessage": "={{ $json.validation_error }}"
-      }
+        1970,
+        420
+      ]
     },
     {
-      "id": "compile-native",
-      "name": "Compile Corporate DOCX",
-      "type": "n8n-nodes-high-fidelity-docx.highFidelityDocx",
-      "typeVersion": 1,
-      "position": [
-        1200,
-        220
-      ],
       "parameters": {
         "resource": "document",
         "operation": "compile",
-        "markdownPayload": "={{ $json.markdown_payload }}",
+        "markdownPayload": "={{ $json.output }}",
         "templateSource": "preset",
         "templatePreset": "executive_brief",
         "outputBinaryPropertyName": "data",
@@ -230,66 +336,213 @@
           "metadataTags": "={{ $json.metadata_tags_csv }}",
           "visualHealingMode": "governed_placeholder"
         }
-      }
+      },
+      "id": "b1020001-0001-4000-8000-000000000011",
+      "name": "High-Fidelity Document Compiler",
+      "type": "n8n-nodes-high-fidelity-docx.highFidelityDocx",
+      "typeVersion": 1,
+      "position": [
+        1980,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "inputDataFieldName": "data",
+        "name": "={{ $binary.data.fileName || ('Competitor_Brief_' + $('Deduplicate & Filter 7-Day Signals').first().json.report_date + '.docx') }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive",
+          "cachedResultName": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "id": "b1020001-0001-4000-8000-000000000013",
+      "name": "Archive Brief DOCX in Google Drive",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2460,
+        175
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Deduplicate & Filter 7-Day Signals').first().json.recipient_email }}",
+        "subject": "={{ '[' + $('Deduplicate & Filter 7-Day Signals').first().json.report_date + '] ' + $('Deduplicate & Filter 7-Day Signals').first().json.report_title + ' (' + $('Deduplicate & Filter 7-Day Signals').first().json.signal_count + ' Signals)' }}",
+        "emailType": "html",
+        "message": "={{ '<p>Hi team,</p><p>Attached is the compiled <strong>' + $('Deduplicate & Filter 7-Day Signals').first().json.report_title + '</strong> for <strong>' + $('Deduplicate & Filter 7-Day Signals').first().json.report_date + '</strong>.</p><ul><li><strong>Net-New Signals Synthesized:</strong> ' + $('Deduplicate & Filter 7-Day Signals').first().json.signal_count + '</li><li><strong>Duplicates Suppressed:</strong> ' + $('Deduplicate & Filter 7-Day Signals').first().json.duplicates_skipped + '</li><li><strong>Template Preset:</strong> ' + $('Deduplicate & Filter 7-Day Signals').first().json.template_preset + '</li></ul><p>The attached Microsoft Word (<code>.docx</code>) report contains editable Word OMML equations, auto-scaled threat matrices, and a Mermaid positioning diagram, and has been archived in Google Drive.</p>' }}",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "data"
+              }
+            ]
+          }
+        }
+      },
+      "id": "b1020001-0001-4000-8000-000000000014",
+      "name": "Email Executive Brief DOCX via Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2460,
+        375
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.recipient_email }}",
+        "subject": "={{ '[Quiet Week] ' + $json.report_title + ' -- 0 Net-New Signals (' + $json.report_date + ')' }}",
+        "emailType": "html",
+        "message": "={{ '<p>Hi team,</p><p>The scheduled Monday run checked all configured competitor feeds over a <strong>' + $json.lookback_days + '-day</strong> window and found <strong>0 net-new signals</strong> (' + $json.duplicates_skipped + ' previously seen items suppressed).</p><p>No AI synthesis tokens or DOCX compilation quota were consumed.</p>' }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b1020001-0001-4000-8000-000000000015",
+      "name": "Send Empty-Week Heartbeat Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2460,
+        575
+      ]
     }
   ],
   "connections": {
-    "Every Monday at 06:00": {
+    "Schedule Weekly Monday Run": {
       "main": [
         [
           {
-            "node": "Configure Brief Settings",
+            "node": "Configure Competitor Brief Settings",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Configure Brief Settings": {
+    "Configure Competitor Brief Settings": {
       "main": [
         [
           {
-            "node": "Fetch Market Signals (RSS)",
+            "node": "Split Out Competitor Feeds",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Fetch Market Signals (RSS)": {
+    "Split Out Competitor Feeds": {
       "main": [
         [
           {
-            "node": "Build Executive Markdown & KPI Matrix",
+            "node": "Read Competitor RSS Feeds",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Build Executive Markdown & KPI Matrix": {
+    "Read Competitor RSS Feeds": {
       "main": [
         [
           {
-            "node": "Validate Brief Payload",
+            "node": "Deduplicate & Filter 7-Day Signals",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Validate Brief Payload": {
+    "Deduplicate & Filter 7-Day Signals": {
       "main": [
         [
           {
-            "node": "Compile Corporate DOCX",
+            "node": "Check for New Competitor Signals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check for New Competitor Signals": {
+      "main": [
+        [
+          {
+            "node": "Synthesize Executive Brief with AI Agent",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Halt on Empty Brief",
+            "node": "Send Empty-Week Heartbeat Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Synthesize Executive Brief with AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthesize Executive Brief with AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Validate AI Markdown Brief",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate AI Markdown Brief": {
+      "main": [
+        [
+          {
+            "node": "High-Fidelity Document Compiler",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Halt on Invalid AI Output",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "High-Fidelity Document Compiler": {
+      "main": [
+        [
+          {
+            "node": "Archive Brief DOCX in Google Drive",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email Executive Brief DOCX via Gmail",
             "type": "main",
             "index": 0
           }
@@ -297,12 +550,7 @@
       ]
     }
   },
-  "active": false,
   "settings": {
     "executionOrder": "v1"
-  },
-  "pinData": {},
-  "meta": {
-    "templateCredsSetupCompleted": false
   }
 }
