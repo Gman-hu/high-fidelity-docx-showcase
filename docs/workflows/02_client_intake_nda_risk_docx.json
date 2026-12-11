@@ -1,91 +1,127 @@
 {
-  "name": "Client Intake Form to Governed Legal Risk & NDA Word (.docx)",
+  "name": "Automate Deal Desk NDA & risk dossiers from n8n Form with DNS OSINT, Gemini, HFDCE, Drive & Calendar",
   "nodes": [
     {
-      "id": "st-ov-2",
-      "name": "Sticky Note - Overview",
+      "parameters": {
+        "content": "### How it works\nThis workflow automates B2B Deal Desk NDA intake, live counterparty domain OSINT, actuarial legal triage, and governed Microsoft Word (`.docx`) contract generation. When a requester submits the **Client NDA & Risk Intake Form**, the workflow queries live Google DNS-over-HTTPS (`MX` and `_dmarc` records) to verify domain legitimacy and anti-spoofing posture, computes a 0-100 actuarial risk score, and routes via a **3-Way Switch**: invalid or dead-domain submissions receive an immediate browser rejection screen; approved deals run through **Google Gemini** (**Information Extractor** for typed regulatory riders followed by **Basic LLM Chain**) to draft a 2-part Risk Dossier and Mutual NDA, compile an editable `.docx` via the **High-Fidelity Document Compilation Engine (HFDCE)**, archive to **Google Drive**, email **Gmail**, book a **Google Calendar** General Counsel SLA hold on escalated deals, and display a live browser docket receipt.\n\n### Setup\n1. Mint a free Sandbox API key (100 docs/month, no credit card) at https://gman-hu.github.io/high-fidelity-docx-showcase/#pricing and connect **HTTP Header Auth** (`Name`: `Authorization`, `Value`: `Bearer <YOUR_KEY>`) on **Compile Governed NDA DOCX via HFDCE**.\n2. Connect **Google Gemini**, **Google Drive OAuth2**, **Gmail OAuth2**, and **Google Calendar OAuth2**.\n3. Update `legal_desk_email` and `our_company_legal_name` in **Configure Deal Desk Policy**.\n\n### Customization\nAdjust `fast_track_max_risk_score` (default `55`), paste an optional corporate letterhead in `master_letterhead_base64` for governed `.docx` write-back, or submit `0` ACV to test the instant compliance rejection branch.",
+        "height": 760,
+        "width": 500
+      },
+      "id": "c2020002-0001-4000-8000-000000000101",
+      "name": "Workflow Overview & Setup Guide",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -620,
-        80
-      ],
-      "parameters": {
-        "content": "## Client Intake Form to Governed Legal Risk & NDA (.docx)\n**Audience:** Legal ops, agencies, and B2B sales teams generating client-ready scoping & NDA Word deliverables.\n\n### Setup Steps\n1. Mint a free Sandbox or Startup API key at https://gman-hu.github.io/high-fidelity-docx-showcase/#pricing.\n2. On **Compile Corporate DOCX via HFDCE**, create an **HTTP Header Auth** credential (`Authorization` = `Bearer YOUR_API_KEY`).\n3. Adjust liability cap defaults in **Configure Legal Policy Defaults**.\n4. Click **Test workflow**, submit the popup intake form, and inspect the compiled `.docx` binary.",
-        "width": 480,
-        "height": 380,
-        "color": 4
-      }
+        -600,
+        40
+      ]
     },
     {
-      "id": "st-sec-2a",
-      "name": "Sticky Note - Form",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        -80,
-        60
-      ],
       "parameters": {
-        "content": "### 1. Intake & Policy Defaults\nCaptures client organization, jurisdiction, contract value, and scope via a hosted n8n Form and merges house policy limits.",
-        "width": 460,
-        "height": 130,
+        "content": "## 1. Intake Form & Live DNS/DMARC OSINT\nCaptures counterparty deal parameters via an n8n Form, queries live Google DNS-over-HTTPS for MX and DMARC security posture, and computes a 0-100 actuarial risk score.",
+        "height": 480,
+        "width": 1380,
         "color": 7
-      }
-    },
-    {
-      "id": "st-sec-2b",
-      "name": "Sticky Note - Clauses",
+      },
+      "id": "c2020002-0001-4000-8000-000000000102",
+      "name": "Section 1 - Intake & DNS OSINT",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        440,
+        -40,
         60
-      ],
+      ]
+    },
+    {
       "parameters": {
-        "content": "### 2. Risk Scoring & Validation\nValidates positive USD contract value, computes capped liability exposure, and drafts governed NDA clauses.",
-        "width": 460,
-        "height": 130,
+        "content": "## 2. 3-Way Risk Triage & Structured AI Drafting\nRoutes deals into Rejected, Fast-Track, or GC Escalation, extracts typed legal riders with Information Extractor, and drafts a 2-part Risk Dossier and Mutual NDA.",
+        "height": 680,
+        "width": 1360,
         "color": 7
-      }
-    },
-    {
-      "id": "st-crit-2",
-      "name": "Sticky Note - Legal Check",
+      },
+      "id": "c2020002-0001-4000-8000-000000000103",
+      "name": "Section 2 - 3-Way Triage & Two-Stage AI",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        960,
-        60
-      ],
+        1380,
+        40
+      ]
+    },
+    {
       "parameters": {
-        "content": "### Critical: Validation & Watermark\nSubmitting `0` or negative contract values triggers **Reject Invalid Intake**. Use a Startup key ($19/mo) to remove Sandbox footers on external contracts.",
-        "width": 480,
-        "height": 130,
+        "content": "## 3. Governed DOCX Compilation & Validation\nValidates AI contract completeness, injects Dublin Core metadata tags (and optional corporate letterhead) via HFDCE, and hydrates the editable Word (.docx) binary.",
+        "height": 560,
+        "width": 760,
+        "color": 7
+      },
+      "id": "c2020002-0001-4000-8000-000000000104",
+      "name": "Section 3 - Governed DOCX Compilation",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2780,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 4. Vault Archive, Gmail, Calendar SLA & Receipt\nArchives the .docx in Google Drive and emails Gmail in parallel, synchronizes completion, books a Google Calendar GC SLA review on escalated deals, and renders a browser receipt.",
+        "height": 680,
+        "width": 1140,
+        "color": 7
+      },
+      "id": "c2020002-0001-4000-8000-000000000105",
+      "name": "Section 4 - Vault, Gmail, Calendar SLA & Receipt",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3580,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Required Before Running\nReplace `legal-ops@example.com` in **Configure Deal Desk Policy** (`legal_desk_email`) with your real inbox before testing.",
+        "height": 150,
+        "width": 380,
         "color": 3
-      }
+      },
+      "id": "c2020002-0001-4000-8000-000000000106",
+      "name": "Critical Setup - Update Legal Desk Email",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        140,
+        -130
+      ]
     },
     {
-      "id": "form-2",
-      "name": "Client NDA & Scope Intake Form",
-      "type": "n8n-nodes-base.formTrigger",
-      "typeVersion": 2.2,
-      "position": [
-        -60,
-        240
-      ],
-      "webhookId": "hfdce-legal-intake-v1",
       "parameters": {
-        "formTitle": "Counterparty NDA & Technical Risk Intake",
-        "formDescription": "Generate a governed Microsoft Word (.docx) Mutual NDA & Risk Assessment.",
+        "formTitle": "Enterprise Deal Desk — Mutual NDA & Security Risk Intake",
+        "formDescription": "Submit counterparty deal details to run live DNS/DMARC domain verification, actuarial risk triage, and automated Mutual NDA (.docx) compilation.",
         "formFields": {
           "values": [
             {
               "fieldLabel": "Client Organization",
+              "fieldType": "text",
+              "placeholder": "Cloudflare, Inc.",
               "requiredField": true
             },
             {
-              "fieldLabel": "Counterparty Jurisdiction",
+              "fieldLabel": "Counterparty Domain",
+              "fieldType": "text",
+              "placeholder": "cloudflare.com",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Counterparty Contact Email",
+              "fieldType": "email",
+              "placeholder": "legal@cloudflare.com",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Governing Jurisdiction",
               "fieldType": "dropdown",
               "requiredField": true,
               "fieldOptions": {
@@ -97,10 +133,13 @@
                     "option": "England & Wales"
                   },
                   {
-                    "option": "European Union (GDPR)"
+                    "option": "EU / GDPR (Ireland)"
                   },
                   {
-                    "option": "Republic of Kenya"
+                    "option": "Singapore (SIAC)"
+                  },
+                  {
+                    "option": "Kenya (DPA 2019)"
                   }
                 ]
               }
@@ -108,78 +147,471 @@
             {
               "fieldLabel": "Annual Contract Value (USD)",
               "fieldType": "number",
+              "placeholder": "180000",
               "requiredField": true
             },
             {
-              "fieldLabel": "Technical Scope Summary",
+              "fieldLabel": "Data Classification",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Standard B2B Confidential"
+                  },
+                  {
+                    "option": "GDPR / PII Personal Data"
+                  },
+                  {
+                    "option": "HIPAA / Clinical PHI"
+                  },
+                  {
+                    "option": "SOC2 / Source Code & Model Weights"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Technical Integration Scope",
               "fieldType": "textarea",
+              "placeholder": "Bi-directional REST API evaluation for high-fidelity document compilation, encrypted cloud archival, and enterprise SSO telemetry.",
               "requiredField": true
             }
           ]
         },
-        "options": {}
-      }
+        "options": {},
+        "responseMode": "lastNode"
+      },
+      "id": "c2020002-0001-4000-8000-000000000001",
+      "name": "Client NDA & Risk Intake Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        260
+      ],
+      "webhookId": "c2020002-0001-4000-8000-000000000099"
     },
     {
-      "id": "set-2",
-      "name": "Configure Legal Policy Defaults",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        200,
-        240
-      ],
       "parameters": {
-        "mode": "manual",
-        "duplicateItem": false,
         "assignments": {
           "assignments": [
             {
-              "id": "b1",
-              "name": "max_liability_cap_usd",
-              "value": "1000000",
+              "id": "pol-1",
+              "name": "legal_desk_email",
+              "value": "legal-ops@example.com",
               "type": "string"
             },
             {
-              "id": "b2",
-              "name": "confidentiality_term_years",
-              "value": "3",
+              "id": "pol-2",
+              "name": "our_company_legal_name",
+              "value": "Apex Cloud Infrastructure, Inc.",
               "type": "string"
             },
             {
-              "id": "b3",
+              "id": "pol-3",
+              "name": "fast_track_max_risk_score",
+              "value": 55,
+              "type": "number"
+            },
+            {
+              "id": "pol-4",
+              "name": "gc_review_sla_minutes",
+              "value": 30,
+              "type": "number"
+            },
+            {
+              "id": "pol-5",
               "name": "template_preset",
               "value": "executive_brief",
+              "type": "string"
+            },
+            {
+              "id": "pol-6",
+              "name": "master_letterhead_base64",
+              "value": "",
               "type": "string"
             }
           ]
         },
         "options": {}
-      }
+      },
+      "id": "c2020002-0001-4000-8000-000000000002",
+      "name": "Configure Deal Desk Policy",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        260
+      ]
     },
     {
-      "id": "code-2",
-      "name": "Sanitize Intake & Draft Risk Clauses",
+      "parameters": {
+        "jsCode": "const form = $('Client NDA & Risk Intake Form').first().json;\nconst cfg = $('Configure Deal Desk Policy').first().json;\nconst legalDeskEmail = String(cfg.legal_desk_email ?? '').trim();\nif (!legalDeskEmail) {\n  throw new Error('Missing legal_desk_email in Configure Deal Desk Policy.');\n}\n\nconst rawDomain = String(form['Counterparty Domain'] ?? '').trim().toLowerCase();\nconst cleanDomain = rawDomain\n  .replace(/^https?:\\/\\//i, '')\n  .replace(/^www\\./i, '')\n  .split('/')[0]\n  .split('?')[0]\n  .replace(/[^a-z0-9.-]/g, '');\n\nreturn [\n  {\n    json: {\n      client_org: String(form['Client Organization'] ?? '').trim(),\n      clean_domain: cleanDomain ? cleanDomain : 'invalid',\n      contact_email: String(form['Counterparty Contact Email'] ?? '').trim().toLowerCase(),\n      jurisdiction: String(form['Governing Jurisdiction'] ?? 'Delaware, USA').trim(),\n      acv_usd: Number(form['Annual Contract Value (USD)'] ?? 0),\n      data_classification: String(form['Data Classification'] ?? 'Standard B2B Confidential').trim(),\n      technical_scope: String(form['Technical Integration Scope'] ?? '').trim(),\n      legal_desk_email: legalDeskEmail,\n      our_company_legal_name: String(cfg.our_company_legal_name ?? 'Apex Cloud Infrastructure, Inc.').trim(),\n      fast_track_max_risk_score: Number(cfg.fast_track_max_risk_score ?? 55),\n      gc_review_sla_minutes: Math.max(15, Number(cfg.gc_review_sla_minutes ?? 30)),\n      template_preset: String(cfg.template_preset ?? 'executive_brief').trim(),\n      master_letterhead_base64: String(cfg.master_letterhead_base64 ?? '').trim()\n    }\n  }\n];"
+      },
+      "id": "c2020002-0001-4000-8000-000000000003",
+      "name": "Normalize Domain & Intake Inputs",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        500,
-        240
-      ],
-      "parameters": {
-        "mode": "runOnceForAllItems",
-        "jsCode": "const form = $('Client NDA & Scope Intake Form').first().json;\nconst policy = $('Configure Legal Policy Defaults').first().json;\nconst org = String(form['Client Organization'] || '').trim();\nconst jur = String(form['Counterparty Jurisdiction'] || 'Delaware, USA').trim();\nconst acv = Number(form['Annual Contract Value (USD)']);\nconst scope = String(form['Technical Scope Summary'] || '').trim();\nif (!org || !Number.isFinite(acv) || acv <= 0 || scope.length < 10) {\n  return [{ json: {\n    valid_payload: false,\n    validation_error: 'Invalid intake: Client Organization, Annual Contract Value (> 0 USD), and Scope Summary (>= 10 chars) are required.'\n  } }];\n}\nconst maxCap = Number(policy.max_liability_cap_usd || 1000000);\nconst computedCap = Math.min(acv * 2, maxCap);\nconst riskTier = acv >= 100000 ? 'HIGH_SCRUTINY' : acv >= 25000 ? 'STANDARD_REVIEW' : 'FAST_TRACK';\nconst slugOrg = org.replace(/[^A-Za-z0-9_-]+/g, '-');\nconst tags = ['Mutual-NDA', riskTier, slugOrg];\nconst md = [\n  `# Mutual Confidentiality & Risk Schedule — ${org}`,\n  '',\n  '## 1.0 Counterparty Deal Telemetry',\n  '| Parameter | Governed Value | Policy Status |',\n  '|---|---|---|',\n  `| Counterparty | ${org} | Verified |`,\n  `| Governing Venue | ${jur} | Approved |`,\n  `| Annual Contract Value | $${acv.toLocaleString('en-US')} USD | ${riskTier} |`,\n  `| Super-Cap Ceiling | $${computedCap.toLocaleString('en-US')} USD | Enforced |`,\n  '',\n  '## 2.0 Liability Cap Formula',\n  'Aggregate liability under this schedule is bounded deterministically:',\n  '',\n  '$$L_{\\\\max} = \\\\min\\\\left(2 \\\\times \\\\text{ACV},\\\\; C_{\\\\text{policy}}\\\\right)$$',\n  '',\n  '## 3.0 Authorized Technical Scope & Confidentiality Obligations',\n  scope,\n  '',\n  '- **Survival Window:** Obligations remain binding for **' + String(policy.confidentiality_term_years || '3') + ' years** post-termination.'\n].join('\\n');\nreturn [{ json: {\n  valid_payload: true,\n  markdown_payload: md,\n  template_preset: String(policy.template_preset || 'executive_brief'),\n  metadata_tags_csv: tags.join(', '),\n  metadata_tags_array: tags\n} }];"
-      }
+        450,
+        260
+      ]
     },
     {
-      "id": "if-2",
-      "name": "Check Mandatory Legal Inputs",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
+      "parameters": {
+        "method": "GET",
+        "url": "https://dns.google/resolve",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $json.clean_domain }}"
+            },
+            {
+              "name": "type",
+              "value": "MX"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "c2020002-0001-4000-8000-000000000004",
+      "name": "Probe Counterparty MX Records (DNS OSINT)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
       "position": [
-        800,
-        240
-      ],
+        680,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://dns.google/resolve",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ '_dmarc.' + $('Normalize Domain & Intake Inputs').first().json.clean_domain }}"
+            },
+            {
+              "name": "type",
+              "value": "TXT"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "c2020002-0001-4000-8000-000000000005",
+      "name": "Probe Counterparty DMARC Policy (DNS OSINT)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        910,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const base = $('Normalize Domain & Intake Inputs').first().json;\nconst mxResp = $('Probe Counterparty MX Records (DNS OSINT)').first().json ?? {};\nconst dmarcResp = $('Probe Counterparty DMARC Policy (DNS OSINT)').first().json ?? {};\n\nconst mxAnswers = Array.isArray(mxResp.Answer) ? mxResp.Answer : [];\nconst mxRecords = mxAnswers\n  .filter((a) => Number(a.type) === 15 && typeof a.data === 'string')\n  .map((a) => String(a.data).toLowerCase().trim());\nconst hasValidMx = Number(mxResp.Status) === 0 && mxRecords.length > 0;\n\nconst mxJoined = mxRecords.join(' ');\nlet mailProvider = 'Unverified / No MX';\nif (hasValidMx) {\n  if (mxJoined.includes('google') ? true : mxJoined.includes('aspmx')) mailProvider = 'Google Workspace Enterprise';\n  else if (mxJoined.includes('outlook') ? true : mxJoined.includes('protection.outlook')) mailProvider = 'Microsoft 365 Enterprise';\n  else if (mxJoined.includes('pphosted') ? true : mxJoined.includes('mimecast')) mailProvider = 'Proofpoint / Mimecast Gateway';\n  else if (mxJoined.includes('cloudflare')) mailProvider = 'Cloudflare Email Security';\n  else mailProvider = 'Verified Custom Corporate MX';\n}\n\nconst dmarcAnswers = Array.isArray(dmarcResp.Answer) ? dmarcResp.Answer : [];\nconst dmarcTxt = dmarcAnswers.map((a) => String(a.data ?? '')).join(' ');\nlet dmarcPosture = 'UNPROTECTED (No DMARC Record)';\nlet dmarcRiskPts = 10;\nif (/v=DMARC1/i.test(dmarcTxt)) {\n  if (/p=reject/i.test(dmarcTxt)) { dmarcPosture = 'STRICT (v=DMARC1; p=reject)'; dmarcRiskPts = 0; }\n  else if (/p=quarantine/i.test(dmarcTxt)) { dmarcPosture = 'MODERATE (v=DMARC1; p=quarantine)'; dmarcRiskPts = 3; }\n  else { dmarcPosture = 'MONITORING ONLY (v=DMARC1; p=none)'; dmarcRiskPts = 6; }\n}\n\nconst emailParts = base.contact_email.split('@');\nconst emailDomain = emailParts.length === 2 ? emailParts[1].trim() : '';\nconst domainAligned = Boolean(emailDomain && (emailDomain === base.clean_domain ? true : emailDomain.endsWith('.' + base.clean_domain)));\nconst alignmentRiskPts = domainAligned ? 0 : 12;\n\nconst acv = Number(base.acv_usd);\nlet acvPts = 6;\nlet muTier = 1.5;\nif (acv >= 250000) { acvPts = 30; muTier = 3.0; }\nelse if (acv >= 100000) { acvPts = 22; muTier = 2.5; }\nelse if (acv >= 50000) { acvPts = 14; muTier = 2.0; }\n\nconst dataMap = {\n  'Standard B2B Confidential': { pts: 8, gamma: 1.0 },\n  'GDPR / PII Personal Data': { pts: 26, gamma: 1.8 },\n  'SOC2 / Source Code & Model Weights': { pts: 30, gamma: 2.0 },\n  'HIPAA / Clinical PHI': { pts: 34, gamma: 2.5 }\n};\nconst dataCfg = dataMap[base.data_classification] ? dataMap[base.data_classification] : { pts: 18, gamma: 1.4 };\n\nconst jurMap = {\n  'Delaware, USA': { pts: 6, slug: 'delaware-usa' },\n  'England & Wales': { pts: 10, slug: 'england-wales' },\n  'Singapore (SIAC)': { pts: 12, slug: 'singapore-siac' },\n  'Kenya (DPA 2019)': { pts: 14, slug: 'kenya-dpa' },\n  'EU / GDPR (Ireland)': { pts: 16, slug: 'eu-gdpr-ireland' }\n};\nconst jurCfg = jurMap[base.jurisdiction] ? jurMap[base.jurisdiction] : { pts: 12, slug: 'cross-border' };\n\nconst mxPenalty = hasValidMx ? 0 : 35;\nconst rawScore = acvPts + dataCfg.pts + jurCfg.pts + dmarcRiskPts + alignmentRiskPts + mxPenalty;\nconst riskScore = Math.min(100, Math.max(0, rawScore));\n\nconst rejectionReasons = [];\nif (!base.client_org) rejectionReasons.push('Missing Client Organization name.');\nif (!(acv > 0) ? true : Number.isNaN(acv)) rejectionReasons.push('Annual Contract Value (USD) must be greater than 0.');\nif (!base.clean_domain.includes('.') ? true : base.clean_domain === 'invalid') rejectionReasons.push('Counterparty Domain syntax is invalid.');\nelse if (!hasValidMx) rejectionReasons.push('Domain ' + base.clean_domain + ' failed live DNS MX verification (0 active mail servers).');\nif (!emailDomain.includes('.')) rejectionReasons.push('Counterparty Contact Email is malformed.');\n\nlet triageRoute = 'FAST_TRACK';\nif (rejectionReasons.length > 0) {\n  triageRoute = 'REJECTED';\n} else if (riskScore >= base.fast_track_max_risk_score ? true : base.data_classification !== 'Standard B2B Confidential') {\n  triageRoute = 'GC_ESCALATION';\n}\n\nconst actuarialWeightedSum = Math.round(acv * 0.85 * dataCfg.gamma);\nconst acvSuperCap = Math.round(acv * muTier);\nconst recommendedCapUsd = Math.max(acvSuperCap, actuarialWeightedSum);\n\nconst now = new Date();\nconst intakeDate = now.toISOString().slice(0, 10);\nconst seedHash = String(now.getTime()).slice(-4);\nconst docketId = 'NDA-' + intakeDate.slice(0, 4) + '-' + seedHash;\nconst clientSlug = base.client_org.replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 28) || 'Counterparty';\n\nconst slaStartMs = Math.ceil((now.getTime() + 7200000) / 900000) * 900000;\nconst slaEndMs = slaStartMs + base.gc_review_sla_minutes * 60000;\n\nreturn [\n  {\n    json: {\n      ...base,\n      docket_id: docketId,\n      intake_date: intakeDate,\n      client_slug: clientSlug,\n      has_valid_mx: hasValidMx,\n      mx_record_count: mxRecords.length,\n      mail_provider: mailProvider,\n      dmarc_posture: dmarcPosture,\n      email_domain_aligned: domainAligned,\n      risk_score: riskScore,\n      mu_tier: muTier,\n      gamma_reg: dataCfg.gamma,\n      recommended_cap_usd: recommendedCapUsd,\n      recommended_cap_formatted: 'USD ' + recommendedCapUsd.toLocaleString('en-US'),\n      acv_formatted: 'USD ' + Math.max(0, acv).toLocaleString('en-US'),\n      jurisdiction_slug: jurCfg.slug,\n      triage_route: triageRoute,\n      rejection_reason: rejectionReasons.join(' '),\n      gc_sla_start_iso: new Date(slaStartMs).toISOString(),\n      gc_sla_end_iso: new Date(slaEndMs).toISOString()\n    }\n  }\n];"
+      },
+      "id": "c2020002-0001-4000-8000-000000000006",
+      "name": "Compute Actuarial Risk & Domain Trust",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1140,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "sw-rejected",
+                    "leftValue": "={{ $json.triage_route }}",
+                    "rightValue": "REJECTED",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Rejected"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "sw-fast-track",
+                    "leftValue": "={{ $json.triage_route }}",
+                    "rightValue": "FAST_TRACK",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Fast-Track"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "sw-gc-escalation",
+                    "leftValue": "={{ $json.triage_route }}",
+                    "rightValue": "GC_ESCALATION",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "GC Escalation"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c2020002-0001-4000-8000-000000000007",
+      "name": "Route Deal Desk Triage Tier",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1430,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "={{ 'Intake Halted (' + $json.docket_id + ') — Compliance Pre-Check Failed' }}",
+        "completionMessage": "={{ 'Your NDA request for ' + ($json.client_org || 'Counterparty') + ' could not be cleared automatically. Reason: ' + $json.rejection_reason + ' Please verify corporate domain MX records and Annual Contract Value (greater than USD 0) and resubmit.' }}",
+        "options": {}
+      },
+      "id": "c2020002-0001-4000-8000-000000000008",
+      "name": "Display Compliance Rejection Screen",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        1700,
+        520
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ft-1",
+              "name": "policy_track_label",
+              "value": "Fast-Track Standard Mutual NDA (Auto-Cleared)",
+              "type": "string"
+            },
+            {
+              "id": "ft-2",
+              "name": "mandatory_rider_pack",
+              "value": "Standard B2B Confidentiality + Zero-AI-Training Covenant",
+              "type": "string"
+            },
+            {
+              "id": "ft-3",
+              "name": "require_gc_calendar_hold",
+              "value": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "c2020002-0001-4000-8000-000000000009",
+      "name": "Apply Fast-Track Standard Policy",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1700,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "gc-1",
+              "name": "policy_track_label",
+              "value": "General Counsel Escalation & Regulatory Super-Cap Review",
+              "type": "string"
+            },
+            {
+              "id": "gc-2",
+              "name": "mandatory_rider_pack",
+              "value": "Regulated Data Protection Annex (GDPR SCCs / HIPAA BAA / SOC2 Isolation) + Zero-AI-Training Covenant + Enhanced Super-Cap",
+              "type": "string"
+            },
+            {
+              "id": "gc-3",
+              "name": "require_gc_calendar_hold",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "c2020002-0001-4000-8000-000000000010",
+      "name": "Apply GC Escalation & Rider Policy",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1700,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d = $input.first().json;\nconst extractorBrief = [\n  'Docket ID: ' + d.docket_id,\n  'Disclosing & Receiving Party A: ' + d.our_company_legal_name,\n  'Counterparty B: ' + d.client_org + ' (' + d.clean_domain + ')',\n  'Counterparty Contact: ' + d.contact_email + ' (Domain Aligned: ' + d.email_domain_aligned + ')',\n  'Live DNS OSINT: ' + d.mail_provider + ' (' + d.mx_record_count + ' MX hosts) / DMARC: ' + d.dmarc_posture,\n  'Governing Jurisdiction: ' + d.jurisdiction,\n  'Annual Contract Value: ' + d.acv_formatted,\n  'Data Classification: ' + d.data_classification,\n  'Actuarial Risk Score: ' + d.risk_score + '/100 (Route: ' + d.triage_route + ' -- ' + d.policy_track_label + ')',\n  'Mandatory Rider Pack: ' + d.mandatory_rider_pack,\n  'Actuarial Super-Cap Floor: ' + d.recommended_cap_formatted + ' (mu_tier=' + d.mu_tier + ', gamma_reg=' + d.gamma_reg + ')',\n  'Technical Integration Scope: ' + d.technical_scope\n].join('\\n');\n\nreturn [{ json: { ...d, extractor_input_brief: extractorBrief } }];"
+      },
+      "id": "c2020002-0001-4000-8000-000000000011",
+      "name": "Assemble Enriched Legal Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1930,
+        230
+      ]
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.extractor_input_brief }}",
+        "schemaType": "fromAttributes",
+        "attributes": {
+          "attributes": [
+            {
+              "name": "liability_supercap_multiple",
+              "description": "Recommended liability super-cap multiple and USD floor for this deal tier",
+              "required": true
+            },
+            {
+              "name": "confidentiality_survival_years",
+              "description": "Confidentiality survival term in years plus perpetual trade-secret protection",
+              "required": true
+            },
+            {
+              "name": "cross_border_transfer_mechanism",
+              "description": "Required cross-border data transfer legal mechanism for the selected jurisdiction",
+              "required": true
+            },
+            {
+              "name": "ai_training_prohibition_summary",
+              "description": "Binding clause barring use of confidential data or telemetry for AI/LLM training or fine-tuning",
+              "required": true
+            },
+            {
+              "name": "mandatory_regulatory_rider",
+              "description": "Specific regulatory annex title required by the selected Data Classification",
+              "required": true
+            },
+            {
+              "name": "gc_redline_watchouts",
+              "description": "Top two negotiation redline watchouts for Legal Ops review",
+              "required": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c2020002-0001-4000-8000-000000000012",
+      "name": "Extract Structured Legal Riders",
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1,
+      "position": [
+        2150,
+        230
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ 'Draft the complete 2-Part Actuarial Risk Dossier and Execution-Ready Mutual NDA using this verified Deal Desk profile:\\n\\n' + $('Assemble Enriched Legal Context').first().json.extractor_input_brief + '\\n\\nStructured Legal Clauses & Redline Riders Extracted by Stage-1 AI:\\n' + JSON.stringify($json.output ?? $json, null, 2) }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are General Counsel and Chief Legal Operations Architect drafting a board-grade, two-part Microsoft Word (.docx) Legal Risk Dossier & Execution-Ready Mutual Non-Disclosure Agreement compiled by the High-Fidelity Document Compilation Engine (HFDCE).\n\nReturn ONLY clean Markdown (no outer ```markdown wrapper fence) adhering strictly to this two-part structure:\n\nPART I -- INTERNAL DEAL DESK ACTUARIAL RISK & OSINT DOSSIER\n1. Primary H1 Title & Docket Metadata Callout: Begin with `# Mutual NDA & Actuarial Deal Risk Dossier -- <Client Organization>` followed by a metadata blockquote summarizing Docket ID, Date, Triage Route, Actuarial Risk Score, Verified MX/DMARC Posture, Governing Jurisdiction, and Recommended Super-Cap.\n2. Counterparty OSINT & Risk Triage Summary: Provide 3 concise legal/security takeaways synthesizing the live DNS MX/DMARC findings, email-domain alignment, ACV exposure, and data classification.\n3. Clause & Regulatory Exposure Matrix: Render a 6-column Markdown table (`| Risk Vector | Telemetry / Clause Anchor | Exposure Level | Regulatory Framework | Super-Cap Weight | Mandated Contractual Safeguard |`) covering 6 rows: Domain & Cyber Trust, Data Privacy & Residency, AI/LLM Model Training Contamination, IP & Reverse Engineering, Cross-Border Enforcement, and Breach Indemnification.\n4. Actuarial Liability Super-Cap Model: Include a concise explanation and one standalone display LaTeX equation enclosed in `$$ ... $$` defining the Risk-Adjusted Liability Super-Cap, plus inline variables:\n$$L_{\\text{cap}} = \\max\\left(V_{\\text{ACV}} \\cdot \\mu_{\\text{tier}},\\; \\sum_{j=1}^{m} P_j \\cdot E_j \\cdot \\gamma_{\\text{reg}}\\right)$$\n5. Deal Desk Escalation & Execution Topology: Include one valid ```mermaid``` flowchart (`flowchart LR`) with simple alphanumeric node IDs (`A[Intake Portal] --> B[DNS OSINT]`) showing the exact approval, rider injection, and countersignature path.\n\nPART II -- EXECUTION-READY MUTUAL NON-DISCLOSURE AGREEMENT\n6. Formal Contract Header & Numbered Clauses (Sections 1 to 9): Separate Part II with a horizontal rule (`---`) and `## PART II: MUTUAL NON-DISCLOSURE & DATA PROTECTION AGREEMENT`. Draft crisp, enforceable legal clauses tailored to both parties and the exact Governing Jurisdiction, explicitly including:\n   - Recitals & Defined Technical Integration Scope\n   - Obligations of Confidentiality & Survival Period\n   - Strict AI, Foundation Model & Weights Zero-Training Covenant (prohibiting fine-tuning, RAG indexing outside scope, or model distillation)\n   - Tailored Data Protection & Cross-Border Transfer Rider matching the extracted mandatory regulatory rider\n   - Limitation of Liability & Super-Cap Clause anchored to the computed USD Super-Cap\n   - Governing Law, Dispute Resolution & Venue\n7. Dual-Party Execution Signature Block: Close with a formatted 2-column Markdown signature table (`| Party A (Host Enterprise) | Party B (Counterparty Organization) |`) containing Signatory Name, Title, Signature Line, and Date rows for both organizations. Do not invent fake facts outside the provided deal context."
+            }
+          ]
+        }
+      },
+      "id": "c2020002-0001-4000-8000-000000000013",
+      "name": "Draft 2-Part Risk Dossier & Mutual NDA",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.5,
+      "position": [
+        2450,
+        230
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "c2020002-0001-4000-8000-000000000014",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        2320,
+        490
+      ]
+    },
+    {
       "parameters": {
         "conditions": {
           "options": {
@@ -190,44 +622,42 @@
           },
           "conditions": [
             {
-              "id": "c2",
-              "leftValue": "={{ $json.valid_payload }}",
-              "rightValue": true,
+              "id": "cond-valid-nda-md",
+              "leftValue": "={{ String($json.text ?? $json.output ?? '').trim().length }}",
+              "rightValue": 300,
               "operator": {
-                "type": "boolean",
-                "operation": "true",
-                "singleValue": true
+                "type": "number",
+                "operation": "gt"
               }
             }
           ],
           "combinator": "and"
         },
         "options": {}
-      }
+      },
+      "id": "c2020002-0001-4000-8000-000000000015",
+      "name": "Validate Contract Markdown",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2820,
+        230
+      ]
     },
     {
-      "id": "err-2",
-      "name": "Reject Invalid Intake",
+      "parameters": {
+        "errorMessage": "LLM contract synthesis returned empty or truncated Markdown; halting before governed DOCX compilation."
+      },
+      "id": "c2020002-0001-4000-8000-000000000016",
+      "name": "Halt on Truncated Contract Draft",
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        1080,
-        400
-      ],
-      "parameters": {
-        "errorType": "errorMessage",
-        "errorMessage": "={{ $json.validation_error }}"
-      }
+        3060,
+        420
+      ]
     },
     {
-      "id": "compile-http",
-      "name": "Compile Corporate DOCX via HFDCE",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        1080,
-        220
-      ],
       "parameters": {
         "method": "POST",
         "url": "https://ast-document-engine-api.onrender.com/v1/compile",
@@ -235,89 +665,460 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ markdown_payload: $json.markdown_payload, template_preset: $json.template_preset || 'executive_brief', metadata_tags: $json.metadata_tags_array || [], delivery_mode: 'auto' }) }}",
+        "jsonBody": "={{ JSON.stringify(Object.assign({ markdown_payload: String($json.text ?? $json.output ?? ''), delivery_mode: 'base64', metadata_tags: ['legal-nda', $('Assemble Enriched Legal Context').first().json.docket_id, $('Assemble Enriched Legal Context').first().json.triage_route.toLowerCase(), $('Assemble Enriched Legal Context').first().json.jurisdiction_slug] }, $('Assemble Enriched Legal Context').first().json.master_letterhead_base64 ? { template_base64: $('Assemble Enriched Legal Context').first().json.master_letterhead_base64 } : { template_preset: $('Assemble Enriched Legal Context').first().json.template_preset || 'executive_brief' })) }}",
         "options": {
           "timeout": 45000
         }
-      }
+      },
+      "id": "c2020002-0001-4000-8000-000000000017",
+      "name": "Compile Governed NDA DOCX via HFDCE",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3060,
+        200
+      ]
     },
     {
-      "id": "hydrate-docx",
-      "name": "Hydrate DOCX Binary File",
-      "type": "n8n-nodes-base.convertToFile",
-      "typeVersion": 1.1,
-      "position": [
-        1340,
-        220
-      ],
       "parameters": {
         "operation": "toBinary",
         "sourceProperty": "compiled_docx_base64",
-        "binaryPropertyName": "data",
         "options": {
-          "fileName": "={{ $json.filename || 'Compiled_Report.docx' }}",
+          "fileName": "={{ 'Mutual_NDA_Risk_Dossier_' + $('Assemble Enriched Legal Context').first().json.docket_id + '_' + $('Assemble Enriched Legal Context').first().json.client_slug + '.docx' }}",
           "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         }
-      }
+      },
+      "id": "c2020002-0001-4000-8000-000000000018",
+      "name": "Hydrate NDA DOCX Binary",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        3300,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "inputDataFieldName": "data",
+        "name": "={{ $binary.data.fileName || ('Mutual_NDA_Risk_Dossier_' + $('Assemble Enriched Legal Context').first().json.docket_id + '_' + $('Assemble Enriched Legal Context').first().json.client_slug + '.docx') }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive",
+          "cachedResultName": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "root",
+          "cachedResultName": "/ (Root folder)"
+        },
+        "options": {}
+      },
+      "id": "c2020002-0001-4000-8000-000000000019",
+      "name": "Archive NDA DOCX in Contract Vault",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        3640,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Assemble Enriched Legal Context').first().json.legal_desk_email }}",
+        "subject": "={{ '[' + $('Assemble Enriched Legal Context').first().json.docket_id + ' / ' + $('Assemble Enriched Legal Context').first().json.triage_route + '] Mutual NDA & Risk Dossier — ' + $('Assemble Enriched Legal Context').first().json.client_org + ' (Score: ' + $('Assemble Enriched Legal Context').first().json.risk_score + '/100)' }}",
+        "emailType": "html",
+        "message": "={{ '<p>Hi Legal &amp; Deal Desk Team,</p><p>Attached is the compiled 2-part <strong>Actuarial Risk Dossier &amp; Execution-Ready Mutual NDA (.docx)</strong> for <strong>' + $('Assemble Enriched Legal Context').first().json.client_org + '</strong> (<code>' + $('Assemble Enriched Legal Context').first().json.clean_domain + '</code>).</p><ul><li><strong>Docket ID:</strong> ' + $('Assemble Enriched Legal Context').first().json.docket_id + '</li><li><strong>Triage Route:</strong> ' + $('Assemble Enriched Legal Context').first().json.policy_track_label + '</li><li><strong>Actuarial Risk Score:</strong> ' + $('Assemble Enriched Legal Context').first().json.risk_score + ' / 100</li><li><strong>Live DNS / DMARC Posture:</strong> ' + $('Assemble Enriched Legal Context').first().json.mail_provider + ' — ' + $('Assemble Enriched Legal Context').first().json.dmarc_posture + '</li><li><strong>Governing Jurisdiction &amp; Data Class:</strong> ' + $('Assemble Enriched Legal Context').first().json.jurisdiction + ' / ' + $('Assemble Enriched Legal Context').first().json.data_classification + '</li><li><strong>Recommended Liability Super-Cap:</strong> ' + $('Assemble Enriched Legal Context').first().json.recommended_cap_formatted + '</li><li><strong>GC Redline Watchouts:</strong> ' + ($('Extract Structured Legal Riders').first().json.output?.gc_redline_watchouts ?? 'Standard mutual terms') + '</li></ul><p>The attached Word document includes editable OMML liability equations, a 6-column regulatory exposure matrix, a Mermaid escalation diagram, and dual-party execution signature blocks.</p>' }}",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "data"
+              }
+            ]
+          }
+        }
+      },
+      "id": "c2020002-0001-4000-8000-000000000020",
+      "name": "Email NDA Package & Dossier via Gmail",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        3640,
+        380
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "chooseBranch",
+        "useDataOfInput": 1
+      },
+      "id": "c2020002-0001-4000-8000-000000000021",
+      "name": "Wait for Vault & Email Delivery",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.1,
+      "position": [
+        3880,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-gc-calendar",
+              "leftValue": "={{ Boolean($('Assemble Enriched Legal Context').first().json.require_gc_calendar_hold) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "c2020002-0001-4000-8000-000000000022",
+      "name": "Check If GC Calendar Hold Required",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4100,
+        260
+      ]
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Configure Deal Desk Policy').first().json.legal_desk_email }}"
+        },
+        "start": "={{ $('Assemble Enriched Legal Context').first().json.gc_sla_start_iso }}",
+        "end": "={{ $('Assemble Enriched Legal Context').first().json.gc_sla_end_iso }}",
+        "additionalFields": {
+          "summary": "={{ '[GC SLA Review] ' + $('Assemble Enriched Legal Context').first().json.docket_id + ' — ' + $('Assemble Enriched Legal Context').first().json.client_org + ' (' + $('Assemble Enriched Legal Context').first().json.data_classification + ')' }}",
+          "description": "={{ 'Escalated Deal Desk NDA Review (' + $('Assemble Enriched Legal Context').first().json.risk_score + '/100 Risk Score)\\n' + 'Counterparty: ' + $('Assemble Enriched Legal Context').first().json.client_org + ' (' + $('Assemble Enriched Legal Context').first().json.clean_domain + ')\\n' + 'ACV: ' + $('Assemble Enriched Legal Context').first().json.acv_formatted + ' | Super-Cap: ' + $('Assemble Enriched Legal Context').first().json.recommended_cap_formatted + '\\n' + 'DNS/DMARC: ' + $('Assemble Enriched Legal Context').first().json.mail_provider + ' | ' + $('Assemble Enriched Legal Context').first().json.dmarc_posture + '\\n' + 'Redline Watchouts: ' + ($('Extract Structured Legal Riders').first().json.output?.gc_redline_watchouts ?? 'Verify regulatory rider') + '\\n' + 'Contract Vault DOCX: ' + ($json.webViewLink || 'Archived in Google Drive') }}"
+        }
+      },
+      "id": "c2020002-0001-4000-8000-000000000023",
+      "name": "Book GC Legal Review SLA Hold",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        4320,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "={{ 'Docket ' + $('Assemble Enriched Legal Context').first().json.docket_id + ' — Escalated for General Counsel SLA Review' }}",
+        "completionMessage": "={{ 'Compiled 2-part Risk Dossier & Mutual NDA (.docx) for ' + $('Assemble Enriched Legal Context').first().json.client_org + ' (Risk Score: ' + $('Assemble Enriched Legal Context').first().json.risk_score + '/100 / Super-Cap: ' + $('Assemble Enriched Legal Context').first().json.recommended_cap_formatted + '). Contract Vault Link: ' + ($('Archive NDA DOCX in Contract Vault').first().json.webViewLink || 'Archived in Google Drive') + ' / Calendar SLA Hold: ' + ($json.htmlLink || 'Booked on primary calendar') }}",
+        "options": {}
+      },
+      "id": "c2020002-0001-4000-8000-000000000024",
+      "name": "Display Escalated Docket Receipt",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        4540,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "respondWith": "text",
+        "completionTitle": "={{ 'Docket ' + $('Assemble Enriched Legal Context').first().json.docket_id + ' — Fast-Track Mutual NDA Auto-Cleared' }}",
+        "completionMessage": "={{ 'Compiled Fast-Track Mutual NDA & Risk Dossier (.docx) for ' + $('Assemble Enriched Legal Context').first().json.client_org + ' (Risk Score: ' + $('Assemble Enriched Legal Context').first().json.risk_score + '/100 / DNS: ' + $('Assemble Enriched Legal Context').first().json.mail_provider + '). Contract Vault Link: ' + ($('Archive NDA DOCX in Contract Vault').first().json.webViewLink || 'Archived in Google Drive') + ' and dispatched via Gmail.' }}",
+        "options": {}
+      },
+      "id": "c2020002-0001-4000-8000-000000000025",
+      "name": "Display Fast-Track Docket Receipt",
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 1,
+      "position": [
+        4360,
+        420
+      ]
     }
   ],
   "connections": {
-    "Client NDA & Scope Intake Form": {
+    "Client NDA & Risk Intake Form": {
       "main": [
         [
           {
-            "node": "Configure Legal Policy Defaults",
+            "node": "Configure Deal Desk Policy",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Configure Legal Policy Defaults": {
+    "Configure Deal Desk Policy": {
       "main": [
         [
           {
-            "node": "Sanitize Intake & Draft Risk Clauses",
+            "node": "Normalize Domain & Intake Inputs",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Sanitize Intake & Draft Risk Clauses": {
+    "Normalize Domain & Intake Inputs": {
       "main": [
         [
           {
-            "node": "Check Mandatory Legal Inputs",
+            "node": "Probe Counterparty MX Records (DNS OSINT)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Check Mandatory Legal Inputs": {
+    "Probe Counterparty MX Records (DNS OSINT)": {
       "main": [
         [
           {
-            "node": "Compile Corporate DOCX via HFDCE",
+            "node": "Probe Counterparty DMARC Policy (DNS OSINT)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Probe Counterparty DMARC Policy (DNS OSINT)": {
+      "main": [
+        [
+          {
+            "node": "Compute Actuarial Risk & Domain Trust",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Actuarial Risk & Domain Trust": {
+      "main": [
+        [
+          {
+            "node": "Route Deal Desk Triage Tier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Deal Desk Triage Tier": {
+      "main": [
+        [
+          {
+            "node": "Display Compliance Rejection Screen",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Reject Invalid Intake",
+            "node": "Apply Fast-Track Standard Policy",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Apply GC Escalation & Rider Policy",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Compile Corporate DOCX via HFDCE": {
+    "Apply Fast-Track Standard Policy": {
       "main": [
         [
           {
-            "node": "Hydrate DOCX Binary File",
+            "node": "Assemble Enriched Legal Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply GC Escalation & Rider Policy": {
+      "main": [
+        [
+          {
+            "node": "Assemble Enriched Legal Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Assemble Enriched Legal Context": {
+      "main": [
+        [
+          {
+            "node": "Extract Structured Legal Riders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Structured Legal Riders": {
+      "main": [
+        [
+          {
+            "node": "Draft 2-Part Risk Dossier & Mutual NDA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Extract Structured Legal Riders",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Draft 2-Part Risk Dossier & Mutual NDA",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Draft 2-Part Risk Dossier & Mutual NDA": {
+      "main": [
+        [
+          {
+            "node": "Validate Contract Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Contract Markdown": {
+      "main": [
+        [
+          {
+            "node": "Compile Governed NDA DOCX via HFDCE",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Halt on Truncated Contract Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compile Governed NDA DOCX via HFDCE": {
+      "main": [
+        [
+          {
+            "node": "Hydrate NDA DOCX Binary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hydrate NDA DOCX Binary": {
+      "main": [
+        [
+          {
+            "node": "Archive NDA DOCX in Contract Vault",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Email NDA Package & Dossier via Gmail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Archive NDA DOCX in Contract Vault": {
+      "main": [
+        [
+          {
+            "node": "Wait for Vault & Email Delivery",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email NDA Package & Dossier via Gmail": {
+      "main": [
+        [
+          {
+            "node": "Wait for Vault & Email Delivery",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Wait for Vault & Email Delivery": {
+      "main": [
+        [
+          {
+            "node": "Check If GC Calendar Hold Required",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check If GC Calendar Hold Required": {
+      "main": [
+        [
+          {
+            "node": "Book GC Legal Review SLA Hold",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Display Fast-Track Docket Receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Book GC Legal Review SLA Hold": {
+      "main": [
+        [
+          {
+            "node": "Display Escalated Docket Receipt",
             "type": "main",
             "index": 0
           }
@@ -325,12 +1126,7 @@
       ]
     }
   },
-  "active": false,
   "settings": {
     "executionOrder": "v1"
-  },
-  "pinData": {},
-  "meta": {
-    "templateCredsSetupCompleted": false
   }
 }
