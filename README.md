@@ -140,15 +140,19 @@ Every Sandbox key unlocks **100% of our AST compilation moats** so you can verif
 
 **[Mint Your Instant Sandbox Key or Upgrade ->](https://gman-hu.github.io/high-fidelity-docx-showcase/)**
 
+
+<!-- HFDCE-N8N-SHOWCASE:START -->
 ---
 
-## Official n8n Community Node & Cloneable Workflows
+## Official n8n Community Node & Enterprise v2 Workflow Catalog
 
-Install **`n8n-nodes-high-fidelity-docx`** directly in self-hosted n8n (**Settings -> Community Nodes**) or attach it as an **AI Agent Tool** (`usableAsTool: true`):
+Launch our official published template on **n8n.io**, import zero-install **Universal Cloud JSONs** directly into **n8n Cloud**, or install **`n8n-nodes-high-fidelity-docx`** (`v0.1.1`, `usableAsTool: true` for AI Agents) on self-hosted n8n:
 
-* **npm Package (Sigstore Provenance Verified):** https://www.npmjs.com/package/n8n-nodes-high-fidelity-docx
-* **Connector Source & Screenshots:** https://github.com/Gman-hu/n8n-nodes-high-fidelity-docx
-* **Cloneable Workflow JSONs (n8n Cloud & Native Editions):**
-  1. [Monday Competitor Brief (.docx)](./docs/workflows/01_monday_competitor_brief_docx.json) | [Native Node Edition](./docs/workflows/01_monday_competitor_brief_native.json)
-  2. [Client Intake Form to Mutual NDA (.docx)](./docs/workflows/02_client_intake_nda_risk_docx.json) | [Native Node Edition](./docs/workflows/02_client_intake_nda_risk_native.json)
-  3. [9-Column Financial Audit & Mermaid (.docx)](./docs/workflows/03_financial_audit_mermaid_ledger_docx.json) | [Native Node Edition](./docs/workflows/03_financial_audit_mermaid_ledger_native.json)
+- **Official n8n Workflow Catalog (Published):** [https://n8n.io/workflows/24768](https://n8n.io/workflows/24768)
+- **npm Package (`v0.1.1`, Sigstore Provenance Verified):** [https://www.npmjs.com/package/n8n-nodes-high-fidelity-docx](https://www.npmjs.com/package/n8n-nodes-high-fidelity-docx)
+- **Connector Source & Canvas Screenshots:** [https://github.com/Gman-hu/n8n-nodes-high-fidelity-docx/tree/main/examples](https://github.com/Gman-hu/n8n-nodes-high-fidelity-docx/tree/main/examples)
+- **Cloneable `v2` Enterprise Workflow JSONs (Cloud & Native Editions):**
+  1. **Weekly AI Competitor Brief (`20` / `19` Nodes · Live on n8n.io):** [n8n.io Page](https://n8n.io/workflows/24768) | [Cloud JSON](./docs/workflows/01_monday_competitor_brief_docx.json) | [Native Node JSON](./docs/workflows/01_monday_competitor_brief_native.json)
+  2. **Deal Desk NDA & DNS/DMARC OSINT Triage (`31` / `30` Nodes):** [Cloud JSON](./docs/workflows/02_client_intake_nda_risk_docx.json) | [Native Node JSON](./docs/workflows/02_client_intake_nda_risk_native.json)
+  3. **Multi-Currency FinOps & SOX Landscape Audit (`39` / `36` Nodes):** [Cloud JSON](./docs/workflows/03_financial_audit_mermaid_ledger_docx.json) | [Native Node JSON](./docs/workflows/03_financial_audit_mermaid_ledger_native.json)
+<!-- HFDCE-N8N-SHOWCASE:END -->
