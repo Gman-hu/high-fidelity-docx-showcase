@@ -153,6 +153,6 @@ Launch our official published template on **n8n.io**, import zero-install **Univ
 - **Connector Source & Canvas Screenshots:** [https://github.com/Gman-hu/n8n-nodes-high-fidelity-docx/tree/main/examples](https://github.com/Gman-hu/n8n-nodes-high-fidelity-docx/tree/main/examples)
 - **Cloneable `v2` Enterprise Workflow JSONs (Cloud & Native Editions):**
   1. **Weekly AI Competitor Brief (`20` / `19` Nodes · Live on n8n.io):** [n8n.io Page](https://n8n.io/workflows/24768) | [Cloud JSON](./docs/workflows/01_monday_competitor_brief_docx.json) | [Native Node JSON](./docs/workflows/01_monday_competitor_brief_native.json)
-  2. **Deal Desk NDA & DNS/DMARC OSINT Triage (`31` / `30` Nodes):** [Cloud JSON](./docs/workflows/02_client_intake_nda_risk_docx.json) | [Native Node JSON](./docs/workflows/02_client_intake_nda_risk_native.json)
+  2. **Deal Desk NDA & DNS/DMARC OSINT Triage (`49` / `48` Nodes):** [Cloud JSON](./docs/workflows/02_client_intake_nda_risk_docx.json) | [Native Node JSON](./docs/workflows/02_client_intake_nda_risk_native.json)
   3. **Multi-Currency FinOps & SOX Landscape Audit (`39` / `36` Nodes):** [Cloud JSON](./docs/workflows/03_financial_audit_mermaid_ledger_docx.json) | [Native Node JSON](./docs/workflows/03_financial_audit_mermaid_ledger_native.json)
 <!-- HFDCE-N8N-SHOWCASE:END -->
