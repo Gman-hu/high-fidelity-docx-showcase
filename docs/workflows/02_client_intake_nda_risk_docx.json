@@ -4,23 +4,23 @@
     {
       "parameters": {
         "content": "### How it works\nThis closed-loop B2B Deal Desk workflow automates counterparty DNS OSINT verification, tool-calling AI legal analysis, governed Microsoft Word (`.docx`) NDA compilation, persistent docket tracking, and Human-in-the-Loop General Counsel approval. Triggered via an **n8n Form**, it probes live Google DNS-over-HTTPS (`MX` and `_dmarc`) records, computes a `0-100` actuarial risk score and USD liability super-cap, and auto-provisions or reuses a persistent **Master NDA Docket** in **Google Sheets** to log every intake. Invalid domains or zero-ACV submissions halt immediately with a browser rejection screen. Valid requests invoke a **Google Gemini AI Agent** equipped with two live tools (**Google Sheets Prior-NDA History Lookup** and **DNS SPF/CAA Security Inspector**) plus an **Information Extractor** to draft a 2-part Actuarial Risk Dossier and Mutual NDA (6-column exposure matrix, Word OMML equation, Mermaid escalation flow, and Zero-AI-Training covenant), compiled in RAM via the **High-Fidelity Document Compilation Engine (HFDCE)** and vaulted in **Google Drive**. Low-risk deals auto-dispatch via **Gmail**, whereas regulated or high-risk deals book a **Google Calendar** SLA hold, pause at an interactive **Gmail Send & Wait** General Counsel approval gate, download and dispatch the vaulted `.docx` on approval, and sync final status to **Google Sheets**.\n\n### Setup\n1. Mint a free Sandbox key (100 docs/month, no card) at https://gman-hu.github.io/high-fidelity-docx-showcase/#pricing and connect **HTTP Header Auth** (`Authorization: Bearer <YOUR_KEY>`) on **Compile Governed NDA DOCX via HFDCE**.\n2. Connect **Google Gemini**, **Google Drive OAuth2**, **Google Sheets OAuth2** (including the Agent Sheet Tool), **Gmail OAuth2**, and **Google Calendar OAuth2**.\n3. Replace `legal-ops@example.com` in **Configure Deal Desk Policy** (`sandbox_safe_routing: true` safely routes test counterparty emails to your inbox).\n\n### Customization\nAdjust `fast_track_max_risk_score` (default `55`), paste an optional Base64 `.docx` letterhead into `master_letterhead_base64`, or set `sandbox_safe_routing` to `false` in production.",
-        "height": 860,
-        "width": 560
+        "height": 1680,
+        "width": 540
       },
       "id": "c2030002-0001-4000-8000-000000000101",
       "name": "Workflow Overview & Setup Guide",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -660,
-        20
+        -640,
+        40
       ]
     },
     {
       "parameters": {
         "content": "## Required Before Running\nOpen **Configure Deal Desk Policy** and replace `legal-ops@example.com` in `legal_desk_email` with your real inbox (the Master NDA Docket Google Sheet auto-provisions on first run).",
-        "height": 160,
-        "width": 440,
+        "height": 170,
+        "width": 540,
         "color": 3
       },
       "id": "c2030002-0001-4000-8000-000000000102",
@@ -28,15 +28,15 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        180,
-        -140
+        -640,
+        -160
       ]
     },
     {
       "parameters": {
         "content": "## 1. Form Intake, DNS OSINT & Risk Scoring\nCaptures 7 Deal Desk parameters via an n8n Form, probes live Google DNS-over-HTTPS MX and DMARC records, and scores 0-100 actuarial legal risk and super-caps.",
-        "height": 520,
-        "width": 1380,
+        "height": 740,
+        "width": 1340,
         "color": 7
       },
       "id": "c2030002-0001-4000-8000-000000000103",
@@ -45,14 +45,14 @@
       "typeVersion": 1,
       "position": [
         -40,
-        60
+        40
       ]
     },
     {
       "parameters": {
         "content": "## 2. Self-Provisioning Master Docket & Triage\nLocates or auto-creates the persistent Master NDA Docket Google Sheet, logs every intake row, and routes Rejected, Fast-Track, or General Counsel Escalation tracks.",
-        "height": 640,
-        "width": 1780,
+        "height": 740,
+        "width": 2120,
         "color": 7
       },
       "id": "c2030002-0001-4000-8000-000000000104",
@@ -60,15 +60,15 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1380,
+        1340,
         40
       ]
     },
     {
       "parameters": {
         "content": "## 3. Autonomous Legal AI Agent & DOCX Compiler\nRuns a Gemini AI Agent with Google Sheets prior-NDA lookup and DNS SPF/CAA security tools, extracts GC watchouts, compiles the 2-part Word (.docx), and vaults to Drive.",
-        "height": 700,
-        "width": 1620,
+        "height": 880,
+        "width": 1640,
         "color": 7
       },
       "id": "c2030002-0001-4000-8000-000000000105",
@@ -76,15 +76,15 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        3200,
-        40
+        -40,
+        840
       ]
     },
     {
       "parameters": {
         "content": "## 4. Fast-Track vs. GC HITL Approval & State Sync\nAuto-dispatches Fast-Track NDAs, or books a Calendar SLA hold, pauses for interactive Gmail General Counsel sign-off, dispatches vaulted .docx files, and updates Sheet state.",
-        "height": 860,
-        "width": 2360,
+        "height": 880,
+        "width": 2240,
         "color": 7
       },
       "id": "c2030002-0001-4000-8000-000000000106",
@@ -92,8 +92,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        4860,
-        20
+        1640,
+        840
       ]
     },
     {
@@ -195,8 +195,8 @@
       "type": "n8n-nodes-base.formTrigger",
       "typeVersion": 2.2,
       "position": [
-        0,
-        260
+        20,
+        300
       ],
       "webhookId": "c2030002-0001-4000-8000-000000000099"
     },
@@ -262,8 +262,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        220,
-        260
+        240,
+        300
       ]
     },
     {
@@ -275,8 +275,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        440,
-        260
+        460,
+        300
       ]
     },
     {
@@ -294,7 +294,7 @@
       "onError": "continueRegularOutput",
       "position": [
         680,
-        260
+        300
       ]
     },
     {
@@ -312,7 +312,7 @@
       "onError": "continueRegularOutput",
       "position": [
         900,
-        260
+        300
       ]
     },
     {
@@ -325,7 +325,7 @@
       "typeVersion": 2,
       "position": [
         1120,
-        260
+        300
       ]
     },
     {
@@ -343,8 +343,8 @@
       "typeVersion": 3,
       "alwaysOutputData": true,
       "position": [
-        1420,
-        260
+        1400,
+        280
       ]
     },
     {
@@ -356,8 +356,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1640,
-        260
+        1620,
+        280
       ]
     },
     {
@@ -389,8 +389,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1860,
-        260
+        1840,
+        280
       ]
     },
     {
@@ -411,8 +411,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        2080,
-        390
+        2060,
+        480
       ]
     },
     {
@@ -424,8 +424,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2300,
-        260
+        2280,
+        280
       ]
     },
     {
@@ -437,8 +437,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2520,
-        260
+        2500,
+        280
       ]
     },
     {
@@ -468,8 +468,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        2740,
-        260
+        2720,
+        280
       ]
     },
     {
@@ -558,7 +558,7 @@
       "typeVersion": 3.2,
       "position": [
         2960,
-        260
+        280
       ]
     },
     {
@@ -574,8 +574,8 @@
       "type": "n8n-nodes-base.form",
       "typeVersion": 1,
       "position": [
-        2980,
-        500
+        3220,
+        520
       ]
     },
     {
@@ -592,8 +592,8 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 1.7,
       "position": [
-        3260,
-        220
+        40,
+        1060
       ]
     },
     {
@@ -608,8 +608,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1,
       "position": [
-        3300,
-        480
+        20,
+        1420
       ]
     },
     {
@@ -633,8 +633,8 @@
       "type": "n8n-nodes-base.googleSheetsTool",
       "typeVersion": 4.5,
       "position": [
-        3460,
-        480
+        230,
+        1420
       ]
     },
     {
@@ -649,8 +649,8 @@
       "type": "n8n-nodes-base.httpRequestTool",
       "typeVersion": 4.2,
       "position": [
-        3640,
-        480
+        440,
+        1420
       ]
     },
     {
@@ -683,8 +683,8 @@
       "type": "@n8n/n8n-nodes-langchain.informationExtractor",
       "typeVersion": 1,
       "position": [
-        3640,
-        220
+        440,
+        1060
       ]
     },
     {
@@ -716,8 +716,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3960,
-        220
+        760,
+        1060
       ]
     },
     {
@@ -729,8 +729,8 @@
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        3980,
-        480
+        760,
+        1420
       ]
     },
     {
@@ -751,8 +751,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        4200,
-        220
+        980,
+        1060
       ]
     },
     {
@@ -769,8 +769,8 @@
       "type": "n8n-nodes-base.convertToFile",
       "typeVersion": 1.1,
       "position": [
-        4420,
-        220
+        1200,
+        1060
       ]
     },
     {
@@ -796,8 +796,8 @@
       "type": "n8n-nodes-base.googleDrive",
       "typeVersion": 3,
       "position": [
-        4640,
-        220
+        1420,
+        1060
       ]
     },
     {
@@ -829,8 +829,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        4920,
-        260
+        1700,
+        1260
       ]
     },
     {
@@ -852,8 +852,8 @@
       "type": "n8n-nodes-base.googleCalendar",
       "typeVersion": 1.2,
       "position": [
-        5160,
-        140
+        1920,
+        1000
       ]
     },
     {
@@ -865,8 +865,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        5380,
-        140
+        2120,
+        1000
       ]
     },
     {
@@ -908,8 +908,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        5600,
-        140
+        2320,
+        1000
       ]
     },
     {
@@ -925,8 +925,8 @@
       "type": "n8n-nodes-base.form",
       "typeVersion": 1,
       "position": [
-        5840,
-        60
+        2540,
+        960
       ]
     },
     {
@@ -951,8 +951,8 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        5840,
-        240
+        2540,
+        1180
       ],
       "webhookId": "c2030002-0001-4000-8000-000000000098"
     },
@@ -985,8 +985,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        6080,
-        240
+        2760,
+        1180
       ]
     },
     {
@@ -1006,8 +1006,8 @@
       "type": "n8n-nodes-base.googleDrive",
       "typeVersion": 3,
       "position": [
-        6320,
-        140
+        2980,
+        1000
       ]
     },
     {
@@ -1032,8 +1032,8 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        6540,
-        140
+        3200,
+        1000
       ]
     },
     {
@@ -1045,8 +1045,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        6760,
-        140
+        3420,
+        1000
       ]
     },
     {
@@ -1088,8 +1088,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        6980,
-        140
+        3640,
+        1000
       ]
     },
     {
@@ -1107,8 +1107,8 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        6320,
-        360
+        2980,
+        1300
       ]
     },
     {
@@ -1120,8 +1120,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        6540,
-        360
+        3200,
+        1300
       ]
     },
     {
@@ -1163,8 +1163,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        6760,
-        360
+        3420,
+        1300
       ]
     },
     {
@@ -1189,8 +1189,8 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        5160,
-        560
+        1920,
+        1520
       ]
     },
     {
@@ -1202,8 +1202,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        5380,
-        560
+        2140,
+        1520
       ]
     },
     {
@@ -1245,8 +1245,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        5600,
-        560
+        2360,
+        1520
       ]
     },
     {
@@ -1262,8 +1262,8 @@
       "type": "n8n-nodes-base.form",
       "typeVersion": 1,
       "position": [
-        5840,
-        560
+        2580,
+        1520
       ]
     }
   ],
