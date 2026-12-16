@@ -255,7 +255,7 @@
       "id": "b1020001-0001-4000-8000-000000000007",
       "name": "Synthesize Executive Brief with AI Agent",
       "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 2,
+      "typeVersion": 3.1,
       "position": [
         1420,
         220

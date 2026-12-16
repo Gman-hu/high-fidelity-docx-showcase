@@ -590,7 +590,7 @@
       "id": "c2030002-0001-4000-8000-000000000016",
       "name": "Deal Desk Legal Counsel AI Agent",
       "type": "@n8n/n8n-nodes-langchain.agent",
-      "typeVersion": 1.7,
+      "typeVersion": 3.1,
       "position": [
         40,
         1060
@@ -647,7 +647,7 @@
       "id": "c2030002-0001-4000-8000-000000000019",
       "name": "Inspect Domain SPF & CAA Security Records",
       "type": "n8n-nodes-base.httpRequestTool",
-      "typeVersion": 4.2,
+      "typeVersion": 4.4,
       "position": [
         440,
         1420
