@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service &amp; Refund Policy — High-Fidelity Document Compilation Engine (HFDCE)</title>
+  <style>
+    :root { --bg: #0b0f19; --card: #111827; --border: #1f2937; --text: #e5e7eb; --muted: #9ca3af; --accent: #3b82f6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    main { max-width: 860px; margin: 0 auto; padding: 48px 24px 72px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .back { display: inline-block; margin-bottom: 24px; font-size: 0.92rem; color: var(--muted); }
+    h1 { font-size: 1.9rem; margin: 0 0 8px; color: #fff; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 32px; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 24px; margin-bottom: 20px; }
+    h2 { font-size: 1.15rem; margin: 0 0 12px; color: #fff; }
+    p, li { font-size: 0.96rem; color: var(--text); }
+    ul { padding-left: 20px; margin: 8px 0; }
+    code { background: #1f2937; padding: 2px 6px; border-radius: 4px; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="./index.html">&larr; Back to HFDCE Developer Portal</a>
+    <h1>Terms of Service &amp; Refund Policy</h1>
+    <div class="meta">Effective Date: December 17, 2026 &middot; Operated by Andrew Ndungu Ndichu Gitu (&ldquo;HFDCE&rdquo;, &ldquo;Operator&rdquo;)</div>
+
+    <section>
+      <h2>1. Service Scope &amp; &ldquo;AS-IS&rdquo; Compilation Middleware Disclaimer</h2>
+      <p>The High-Fidelity Document Compilation Engine (&ldquo;HFDCE&rdquo;) is a stateless B2B REST API and workflow connector that translates structured or unstructured Markdown, LaTeX math, tables, diagrams, and typed AST payloads into Office Open XML (<code>.docx</code>) binaries.</p>
+      <p><strong>No Legal, Financial, Clinical, or Compliance Advice:</strong> HFDCE acts strictly as an automated formatting and document-compilation layer. The service is provided <strong>&ldquo;AS IS&rdquo;</strong> and <strong>&ldquo;AS AVAILABLE&rdquo;</strong> without warranties of any kind, express or implied, including implied warranties of merchantability, fitness for a particular purpose, or uninterrupted operation. You remain solely responsible for reviewing and verifying the factual, mathematical, clinical, financial, and legal accuracy of any AI-generated or workflow-supplied content compiled through HFDCE (including NDAs, contracts, financial ledgers, and audit reports) prior to business execution.</p>
+    </section>
+
+    <section>
+      <h2>2. API Keys, Quotas &amp; Acceptable Use</h2>
+      <ul>
+        <li><strong>Tier Quotas:</strong> Access is metered monthly per Bearer API key via Unkey across Sandbox (100 docs/month, footer-watermarked), Startup ($19 USD/month, 3,000 docs/month, unwatermarked), and Scale ($49 USD/month, 10,000 docs/month, unwatermarked).</li>
+        <li><strong>Security &amp; Prohibited Payloads:</strong> You may not transmit decompression bombs, macro-infected archives (<code>vbaProject.bin</code>), XML External Entity (XXE) payloads, DDE field injection formulas, Server-Side Request Forgery (SSRF) URLs targeting private or loopback networks, or unlawful content, nor attempt to circumvent quota metering.</li>
+      </ul>
+    </section>
+
+    <section id="refunds">
+      <h2>3. Merchant of Record Billing, Cancellations &amp; Refund Policy</h2>
+      <p><strong>Merchant of Record:</strong> Paid subscriptions are processed and invoiced by <strong>Polar Software Inc. (Polar.sh)</strong> acting as Merchant of Record, which handles payment processing and applicable digital sales tax/VAT.</p>
+      <ul>
+        <li><strong>Self-Serve Cancellation:</strong> You may cancel a Startup or Scale subscription at any time through your Polar customer portal or receipt link. Cancellation stops future recurring renewals while keeping your remaining API quota active through the end of the current paid billing cycle unless immediately revoked at your request.</li>
+        <li><strong>Refund Eligibility:</strong> Because HFDCE provides a free, cardless Sandbox tier (100 docs/month) to evaluate production document fidelity prior to purchase—and paid tiers immediately provision live production API quota upon checkout—monthly subscription fees are generally non-refundable once production API quota has been consumed. Full or prorated refunds may be issued via Polar within 7 days of charge solely in cases of duplicate billing charges or a verified multi-day production API outage where fewer than 5 documents were compiled during the billing period. To request a billing review, email <a href="mailto:gitunandrew@gmail.com">gitunandrew@gmail.com</a> with your Polar order reference.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. Intellectual Property &amp; Customer Data</h2>
+      <p>You retain all right, title, and interest in your input payloads, proprietary <code>.docx</code> corporate templates, and compiled output documents. HFDCE claims no ownership license over your documents and retains no copies after ephemeral compilation completes, as detailed in our <a href="./privacy.html">Zero-Retention Privacy &amp; Security Specification</a>.</p>
+    </section>
+
+    <section>
+      <h2>5. Limitation of Liability</h2>
+      <p>To the maximum extent permitted by applicable law, neither Andrew Ndungu Ndichu Gitu nor HFDCE&rsquo;s infrastructure sub-processors shall be liable for any indirect, incidental, consequential, special, exemplary, or lost-profit damages, or for errors in upstream LLM-generated content. HFDCE&rsquo;s total aggregate liability for all claims arising out of or relating to the service shall not exceed the total subscription fees actually paid by you for HFDCE during the <strong>thirty (30) days</strong> immediately preceding the event giving rise to the claim (or <strong>$0.00 USD</strong> for Free Sandbox users).</p>
+    </section>
+
+    <section>
+      <h2>6. Governing Law &amp; Contact</h2>
+      <p>These Terms are governed by the laws of the Republic of Kenya, with any unresolved commercial dispute subject to the jurisdiction of competent courts or arbitration in Nairobi, Kenya, without prejudice to mandatory consumer protections enforced by Polar.sh as Merchant of Record. Support &amp; legal inquiries: <a href="mailto:gitunandrew@gmail.com">gitunandrew@gmail.com</a>.</p>
+    </section>
+  </main>
+</body>
+</html>
