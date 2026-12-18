@@ -117,6 +117,7 @@ Download the raw LLM `.txt` input and open the compiled `.docx` directly in Micr
 * **n8n (Cloud & Self-Hosted):** Import [`integrations/n8n_http_zero_install_workflow.json`](./integrations/n8n_http_zero_install_workflow.json)
 * **Python / LangChain / CrewAI:** Copy [`integrations/langchain_crewai_tool.py`](./integrations/langchain_crewai_tool.py)
 * **Make.com:** Follow [`integrations/make_blueprint_guide.md`](./integrations/make_blueprint_guide.md)
+* **AI Coding Agents (`SKILL.md` — Claude Code, Cursor, Gemini CLI & Codex):** Install [`high-fidelity-docx-skill`](https://github.com/Gman-hu/high-fidelity-docx-skill) for zero-dependency Markdown, LaTeX, and Mermaid-to-Word compilation directly from your agent workspace
 
 ---
 
